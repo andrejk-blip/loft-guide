@@ -706,9 +706,10 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   const ballots = Array.from(poll.querySelectorAll("[data-vote]"));
   const status = document.querySelector("#poll-status");
   const refresh = document.querySelector("#poll-refresh");
-  const link = "https://andrejk-blip.github.io/loft-guide/#vote";
+  const link = location.protocol === "file:" ? "https://andrejk-blip.github.io/loft-guide/vote.html#vote" : new URL("vote.html#vote",location.href).href;
   const destinations = [
     "https://ecnyesvlqukmbjuivucq.supabase.co/functions/v1/csii-loft-vote-dec25",
+    "https://ecnyesvlqukmbjuivucq.functions.supabase.co/csii-loft-vote-dec25",
     "https://moscow-loft-vote-dec25.carlafloriano1958.chatgpt.site/api/poll"
   ];
   const key = "loft-guide-dec-25-ballot";
@@ -776,8 +777,9 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
       b.querySelector(".ballot-line i").style.width = share + "%";
       b.querySelector(".ballot-tag").hidden = !active;
     });
-    status.textContent = !total ? "Голосов пока нет. Кто первый?" : "Всего " + numberOfVotes(total) + ". " +
+    const summary = !total ? "Голосов пока нет. Кто первый?" : "Всего " + numberOfVotes(total) + ". " +
       (leaders.length === 1 ? "Лидирует «" + leaders[0] + "»." : "Поровну у " + leaders.map(name => "«" + name + "»").join(" и ") + ".");
+    status.textContent = (mine === null ? "" : "Твой голос за «" + venueName(mine) + "» учтён. ") + summary;
   }
   const venueName = id => ballots.find(button=>Number(button.dataset.vote)===id)?.querySelector(".ballot-name").textContent;
   function paintPending() {
@@ -789,6 +791,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   function saveIntent(value) {
     queued=value;
     remember(queueKey, value===undefined ? null : JSON.stringify({token,venue:value}));
+    refresh.textContent=value===undefined?"Обновить результаты":"Повторить отправку";
     paintPending();
   }
   async function requestState(choice, parentSignal) {
@@ -803,10 +806,15 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
       const ctrl = new AbortController();
       const cancel = () => ctrl.abort();
       parentSignal?.addEventListener("abort",cancel,{once:true});
-      const timer=setTimeout(cancel,4200);
+      // Allow the server to finish even on a cold mobile connection.
+      const timer=setTimeout(cancel,20000);
       try {
         const options = {method:body?"POST":"GET",mode:"cors",cache:"no-store",credentials:"omit",signal:ctrl.signal};
-        if (body) {options.headers={"Content-Type":"application/json"};options.body=body;}
+        if (body) {
+          // A simple POST sends the ballot immediately without an OPTIONS round trip.
+          const type=destinations[i].includes(".supabase.co/")?"text/plain;charset=UTF-8":"application/json";
+          options.headers={"Content-Type":type}; options.body=body;
+        }
         const response = await fetch(destinations[i],options);
         if (!response.ok) throw Error();
         const data = await response.json();
@@ -819,27 +827,30 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
     }
     throw Error("Нет связи с голосованием");
   }
-  async function submitQueued() {
+  async function submitQueued(showProgress=true) {
     if (writing || queued === undefined) return;
     if (reading) reading.abort();
     writing=true;
+    const feedback=setTimeout(()=>{
+      if (writing && queued!==undefined) status.textContent="Ждём подтверждения от сервера. Выбор сохранён в этом браузере.";
+    },6500);
     try {
       while (queued !== undefined) {
         const choice=queued;
-        status.textContent=choice===null?"Снимаем голос…":"Сохраняем голос за «"+venueName(choice)+"»…";
+        if (showProgress) status.textContent=choice===null?"Снимаем голос…":"Отправляем голос за «"+venueName(choice)+"»…";
         const data=await requestState(choice);
         mine=data.mine;
         if (queued!==choice) continue;
         saveIntent(undefined);
         render(data);
-        status.textContent=(choice===null?"Голос снят. ":"Твой голос за «"+venueName(choice)+"» учтён. ")+status.textContent;
+        if (choice===null) status.textContent="Голос снят. "+status.textContent;
       }
     } catch {
-      status.textContent="Выбор ждёт отправки. Повторим автоматически, когда появится связь.";
-    } finally {writing=false;paintPending();}
+      status.textContent="Сервер пока не подтвердил голос. Выбор сохранён здесь. Можно повторить отправку.";
+    } finally {clearTimeout(feedback);writing=false;paintPending();}
   }
   async function refreshState() {
-    if (queued!==undefined) {await submitQueued();return;}
+    if (queued!==undefined) {await submitQueued(false);return;}
     if (writing || reading) return;
     const current=new AbortController();
     reading=current;
@@ -858,16 +869,17 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
         remember(key,token);
       }
       const id=Number(button.dataset.vote);
-      const effective=queued===undefined?mine:queued;
-      saveIntent(effective===id?null:id);
+      if (queued!==id) saveIntent(queued===undefined && mine===id?null:id);
       void submitQueued();
     });
   }
-  refresh.addEventListener("click",refreshState);
+  refresh.addEventListener("click",()=>queued===undefined?refreshState():submitQueued());
   window.addEventListener("online",refreshState);
   document.addEventListener("visibilitychange",()=>{if (!document.hidden) void refreshState();});
   setInterval(()=>{if (!document.hidden) void refreshState();},12000);
-  paintPending();void refreshState();
+  paintPending();
+  if (queued!==undefined) {refresh.textContent="Повторить отправку";void submitQueued();}
+  else void refreshState();
 })();
 
 (() => {
