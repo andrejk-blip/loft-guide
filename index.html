@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18171c">
+<meta name="description" content="Восемь московских лофтов с фотографиями, ценами и сравнением. В подборке оставляем «Проспект» с бильярдом.">
+<meta property="og:title" content="Лофты Москвы — где собираемся?">
+<meta property="og:description" content="Восемь площадок в одном гиде. Смотри фотографии и сравнивай условия.">
+<meta property="og:image" content="https://andrejk-blip.github.io/loft-guide/media/social.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<title>Лофты Москвы — где собираемся?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23c9ff4f'/%3E%3Cpath d='M13 44 26 15h13L26 44zm18 5 13-29h9L40 49z' fill='%2318171c'/%3E%3C/svg%3E">
+<style>@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('media/rubik-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('media/rubik-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('media/mono-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('media/mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{--ink:#19181e;--black:#151419;--cream:#f6f5f0;--paper:#fbfaf7;--lime:#ccff58;--lav:#baafff;--muted:#65636a;--line:#d5d3d0;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:Rubik,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--cream);font:400 16px/1.48 var(--sans);-webkit-font-smoothing:antialiased}
+button,select{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}
+button{color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #6c63ff;outline-offset:4px}
+button{border:0}img{display:block;width:100%;height:auto}.icon{width:1.15em;height:1.15em;flex:none;display:inline-block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}.mono{font-family:var(--mono);font-weight:500}.wrap{width:min(1360px,calc(100% - clamp(40px,8.4vw,144px)));margin:0 auto}
+.skip,.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{z-index:5;clip-path:none;width:auto;height:auto;left:1rem;top:1rem;color:#111;background:var(--lime);padding:10px}
+[hidden]{display:none!important}.mast{color:var(--cream);background:var(--black)}.mast-inner{min-height:77px;display:flex;align-items:center;gap:40px;border-bottom:1px solid #414045}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:720;letter-spacing:-.7px;line-height:1.15}.logomark{position:relative;width:35px;height:35px;display:inline-flex;align-items:center;justify-content:center;gap:3px;border-radius:9px;background:var(--lime);transform:rotate(-5deg);flex:none}.logomark i{width:6px;height:19px;transform:skewX(-23deg);background:var(--ink)}.logomark i:nth-child(2){height:13px;margin-top:8px}
+.mast nav{display:flex;gap:32px;margin-left:auto;color:#d0ced0;font-size:14px}.mast nav a:hover,.offline:hover{color:var(--lime)}.mini-play,.btn,.plain-link,.offline,.share,.viewer-foot button,.photo-nav button,.icon-button,.filter,.checkpick{display:inline-flex;align-items:center;justify-content:center;gap:.55em}
+.mini-play{padding:9px 16px;border:1px solid #737077;border-radius:999px;font-size:14px;font-weight:550;transition:background .15s}.mini-play:hover{background:#333139}.mini-play .icon,.lime .icon{width:15px;height:15px}
+.hero{background:var(--black);color:var(--cream);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#28272b}
+.hero-grid{display:grid;grid-template-columns: .88fr 1.12fr;align-items:center;gap:clamp(34px,6.2vw,105px);padding-top:clamp(36px,4.35vw,76px);padding-bottom:clamp(46px,4.7vw,80px)}
+.hero-copy{position:relative;z-index:1}.issue{display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:12px;letter-spacing:1px;color:#dedbe1}.issue>span:nth-child(2){color:#88858b}.live-line{width:21px;height:3px;background:var(--lime)}
+.hero h1{font-size:clamp(78px,8.05vw,132px);font-weight:900;letter-spacing:-.085em;text-transform:uppercase;line-height:.86;margin:26px 0 26px}.hero h1 span,.hero h1 em{display:block}.hero h1 em{color:var(--lime);font-style:normal;transform:skewX(-8deg);transform-origin:3% 60%;margin-left:-.012em}
+.hero-copy>p{color:#d1ced4;max-width:440px;font-size:clamp(17px,1.3vw,20px);line-height:1.48;margin:0 0 28px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border-radius:8px;padding:12px 19px;min-height:44px;font-size:15px;font-weight:620;line-height:1.1;transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}.lime{background:var(--lime);color:var(--ink)}.lime:hover{background:#dcff87}.ghost{border:1px solid #6c6971;color:var(--cream)}.ghost:hover{background:#29282e}
+.feature-stage{position:relative;isolation:isolate;padding:12px 12px 6px 0;margin-right:8px}.feature-stage:before{content:"";position:absolute;inset:-22px -27px 15px 34%;z-index:-3;background:radial-gradient(circle,#9d94ca88 1.1px,transparent 1.4px) 0 0/7px 7px;mask-image:linear-gradient(100deg,transparent 1%,#000 55%,#000 86%,transparent);transform:rotate(2deg)}
+.poster-shadow{position:absolute;inset:23px 4px 2px 6px;transform:rotate(2.1deg);background:repeating-linear-gradient(135deg,#8274bb 0 1px,#484052 1px 5px);border:1px solid #9385bc;z-index:-1}
+.feature-poster{position:relative;background:var(--lav);transform:rotate(-1.7deg);color:var(--ink);box-shadow:0 8px 18px #0005;border:1px solid #a48ac0}
+.feature-shot{display:block;position:relative;overflow:hidden;aspect-ratio:1.92;background:#443b52}.feature-shot img{height:100%;object-fit:cover;object-position:50% 53%;transition:filter .25s}.feature-shot:hover img{filter:brightness(1.09)}
+.photo-switch{position:absolute;left:14px;top:14px;display:flex;padding:3px;background:#19171ee6;border:1px solid #ffffff50;border-radius:50px;color:#fff}.photo-switch button{font-size:12px;line-height:1;border-radius:20px;padding:7px 11px;background:transparent;color:inherit}.photo-switch button[aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:650}
+.stamp{position:absolute;right:-12px;top:20px;transform:rotate(7deg);background:var(--lime);border:2px solid var(--ink);color:var(--ink);font-weight:800;letter-spacing:-.4px;font-size:clamp(16px,1.65vw,24px);text-transform:uppercase;display:flex;align-items:center;gap:7px;padding:7px 14px;box-shadow:3px 3px 0 var(--ink);pointer-events:none}.stamp .icon{stroke-width:3}
+.ticket-foot{position:relative;display:flex;align-items:center;gap:16px;min-height:75px;padding:10px 20px;border-top:2px dashed #211c38}.ticket-foot:before,.ticket-foot:after{content:"";width:13px;height:13px;border-radius:50%;background:var(--black);position:absolute;top:-7px}.ticket-foot:before{left:-7px}.ticket-foot:after{right:-7px}.ticket-id{font-size:13px;border:1px solid #514568;border-radius:4px;padding:6px 8px;white-space:nowrap}.ticket-title{display:grid;gap:2px}.ticket-title b{font-size:clamp(21px,2.1vw,30px);letter-spacing:-1.3px;line-height:1}.ticket-title span{font-size:13px}.ticket-bars{margin-left:auto;width:58px;height:31px;opacity:.85;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 12px,transparent 12px 14px)}
+.catalog,.comparison{padding:clamp(42px,4.8vw,77px) 0}.catalog{background:var(--cream)}.section-head,.section-title,.filter-row,.compare-controls,.footer-inner{display:flex;align-items:center}.section-head,.filter-row,.compare-controls,.footer-inner{justify-content:space-between;gap:18px}.section-title{gap:14px}.section-head h2{margin:0;font:800 clamp(39px,4vw,65px)/1 var(--sans);letter-spacing:-.065em}.count{align-self:flex-start;border:1px solid #98949e;border-radius:50%;padding:2px 8px;font-size:14px;line-height:1.45;margin-top:2px;transform:rotate(-6deg)}.view-mode{display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.65px;color:#55515b}
+.filter-row{margin:26px 0 22px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{color:#3f3c44;background:transparent;border:1px solid #bcb8c0;border-radius:30px;font-size:14px;padding:8px 15px;line-height:1.2}.filter:hover{background:#e8e4ed}.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.result-count{color:#58555e;font-size:13px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.card{min-width:0;background:var(--paper);border:1px solid #c9c6c9;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #211a2d15}.card.main-pick{border:2px solid var(--ink)}.card-link{display:block;flex:1}
+.card-img{display:block;aspect-ratio:1.63;position:relative;background:#322d39;overflow:hidden}.card-img img{height:100%;object-fit:cover;transition:transform .32s ease}.card-link:hover .card-img img{transform:scale(1.035)}.card.closed .card-img img{filter:saturate(.6)}
+.index-flag,.status-flag{position:absolute;top:10px;border-radius:4px;font-family:var(--mono);line-height:1.15}.index-flag{left:10px;color:#fff;background:#1a181eea;font-size:12px;padding:5px 7px}.status-flag{right:10px;background:var(--lime);color:var(--ink);font:670 12px/1.2 var(--sans);padding:5px 8px}.status-flag.closed{background:#f8cbba}
+.card-body{padding:15px 15px 10px}.kind{font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:#655f6d;font-family:var(--mono)}.card h3{margin:5px 0 9px;font-weight:720;font-size:clamp(22px,1.83vw,29px);line-height:1.05;letter-spacing:-1.2px}.card-loc{display:flex;align-items:center;gap:5px;font-size:13px;color:#5a565f}.card-loc .icon{width:14px;height:14px}.card-numbers{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:13px;font-size:13px}.card-numbers span{border:1px solid #d5d2d7;border-radius:4px;padding:3px 6px;line-height:1.17}
+.card-bottom{margin:3px 15px 0;padding:13px 0 14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px}.card-rate{display:flex;flex-direction:column;line-height:1.15}.card-rate b{font-size:16px;font-weight:680;letter-spacing:-.45px}.card-rate small{font-size:12px;color:#625c66;margin-top:3px}
+.checkpick{height:34px;min-width:34px;padding:0;border:1px solid #bab6bd;border-radius:50%;background:transparent;transition:background .15s}.checkpick:hover{background:#e9e5ee}.checkpick[aria-pressed=true]{border-color:#5f682d;background:var(--lime)}.checkpick .icon{width:17px;height:17px}
+.catalog-foot{margin-top:24px;display:flex;justify-content:flex-end}.plain-link,.offline,.share{font-size:14px;background:none;color:inherit}.plain-link{font-weight:620;box-shadow:inset 0 -1px #928c97;padding-bottom:4px}.quantity{font:500 12px/1 var(--mono);display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border:1px solid currentColor;border-radius:20px}
+.comparison{background:#201f25;color:var(--cream)}.comparison .section-title h2{color:var(--lime)}.download{border:1px solid #a6a2af;color:var(--cream);font-size:14px}.download:hover{background:#343139}.comparison-intro{max-width:720px;color:#cfccd4;font-size:16px;margin:17px 0 26px}.compare-controls{margin-bottom:17px;flex-wrap:wrap}.seg{display:flex;gap:3px;padding:3px;border:1px solid #6c6972;border-radius:30px}.seg button{border-radius:22px;padding:7px 13px;background:transparent;color:#dedbe2;font-size:14px;display:flex;align-items:center;gap:6px}.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:620}.sort{font-size:13px;display:flex;gap:8px;align-items:center;color:#d7d2dc}.sort select{color:#f5f1f8;background:#38353c;border:1px solid #77717f;border-radius:5px;padding:7px 27px 7px 9px;font-size:13px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#eee 50%),linear-gradient(135deg,#eee 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat}
+.table-scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#96909e #37343c}.comparison table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.35}.comparison th,.comparison td{border-bottom:1px solid #49454f;text-align:left;padding:13px 10px;vertical-align:middle}.comparison thead th{color:#c0bbc6;font-weight:450;font-size:12px;border-top:1px solid #655f69}.comparison tbody th{font-weight:600;min-width:135px}.comparison td.n,.comparison th.n{text-align:center}.comparison td:nth-child(2){min-width:130px}.comparison td:nth-child(5){min-width:155px}.comparison td:nth-child(6){min-width:118px}.comparison td:last-child{min-width:155px;max-width:250px;padding-right:2px;color:#d2ced6}.comparison tbody tr:hover{background:#302d35}.comparison .pinned{background:#2c3024}.comparison .pinned th{box-shadow:inset 3px 0 var(--lime)}.comparison .paused{color:#c4bec9}.table-title{display:flex;align-items:center;gap:8px}.table-title a:hover{text-decoration:underline}.row-id{font:500 11px var(--mono);color:#bfbbc6}.pinned .row-id{color:var(--lime)}.row-status{display:block;color:var(--lime);font-weight:500;font-size:12px;margin:2px 0 0 21px}.paused .row-status{color:#ffbcab}.comp-source{display:inline-block;color:#b8b2c2;font-size:12px;text-decoration:underline;text-underline-offset:2px;margin:1px 0 0 21px}.table-sub{display:block;color:#bdb7c6;font-size:12px;margin-top:2px}.source-note{margin:22px 0 0;font-size:13px;color:#c1bbc9;max-width:880px}.scroll-hint{display:none}.empty{color:var(--lav)}
+footer{background:var(--black);color:var(--cream);padding:28px 0}.footer-inner{flex-wrap:wrap}.footer-inner>span{font-size:13px;color:#b8b4bf}.offline{color:#d6d3db;margin-left:auto}.noscript{padding:12px}
+body.showing{overflow:hidden}dialog{border:none;padding:0;border-radius:15px;width:min(1240px,calc(100vw - 48px));max-width:100vw;max-height:calc(100dvh - 42px);background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 24px 70px #0009}dialog::backdrop{background:#101015d9;backdrop-filter:blur(4px)}.viewer-shell{max-height:calc(100dvh - 42px);display:flex;flex-direction:column}.viewer-top,.viewer-foot{flex:none;padding:12px 22px;display:flex;align-items:center;gap:16px;justify-content:space-between}.viewer-top{border-bottom:1px solid #d3ced6;background:var(--paper)}.slide-count{white-space:nowrap;font-size:13px}.advance{display:flex;align-items:center;gap:4px;width:185px}.advance i{background:#d7d3db;height:3px;flex:1}.advance i.on{background:#6855ac}.icon-button,.venue-nav button,.photo-nav button{padding:0;width:38px;height:38px;border-radius:50%;border:1px solid #c0bbc3;background:transparent}.icon-button:hover,.venue-nav button:hover{background:#e9e6ef}
+.viewer-body{display:grid;grid-template-columns:1.12fr 1fr;gap:24px;padding:23px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#c3bec6 var(--paper)}.visual-panel{min-width:0;align-self:start;position:sticky;top:0}.slide-photo{position:relative;background:#201e26;border-radius:8px;overflow:hidden;aspect-ratio:1.42;touch-action:pan-y}.slide-photo>img{width:100%;height:100%;object-fit:contain}.photo-nav{position:absolute;right:9px;bottom:9px;display:flex;gap:4px;align-items:center;padding:2px 3px;color:white;background:#1b1922e8;border:1px solid #ffffff50;border-radius:30px}.photo-nav button{width:32px;height:32px;color:#fff;border:0}.photo-nav button:hover{background:#ffffff30}.photo-nav .mono{font-size:12px}.thumb-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.thumbs{display:flex;gap:6px}.thumbs button{padding:2px;background:transparent;border:2px solid transparent;border-radius:5px}.thumbs button[aria-pressed=true]{border-color:#62519c}.thumbs button img{width:56px;height:36px;border-radius:2px;object-fit:cover}.photo-credit{font-size:12px;color:var(--muted)}
+.slide-info{min-width:0}.slide-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.4px}.slide-label{border-radius:4px;padding:3px 7px;background:var(--lime);font:640 12px var(--sans);letter-spacing:0}.slide-label.shut{background:#f6ccbd}.slide-info h2{font-size:clamp(34px,3.8vw,60px);letter-spacing:-.065em;line-height:1.03;margin:7px 0 10px;font-weight:800}.slide-info>p{font-size:16px;line-height:1.42;margin:0;color:#49454f}.slide-tabs{display:flex;border-bottom:1px solid var(--line);margin:16px 0 14px;gap:21px}.slide-tabs button{font-size:15px;background:transparent;border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 0 8px;font-weight:520;color:var(--muted)}.slide-tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:#694ebc;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 0 13px;border-bottom:1px solid var(--line)}.stats div+div{border-left:1px solid var(--line);padding-left:12px}.stats b{font-size:23px;letter-spacing:-1px;line-height:1.1;display:block}.stats small,.data-caption{font-size:12px;color:var(--muted)}.slide-detail{margin:12px 0 0}.slide-detail dt,.tariffs dt{font-weight:650;font-size:14px;margin-top:10px}.slide-detail dd,.tariffs dd{font-size:15px;line-height:1.42;margin:1px 0 0;color:#413c46}.price-hero{font-weight:750;font-size:25px;letter-spacing:-.9px;line-height:1.1}.rent-note{font-size:14px;background:#eee9ff;border-left:3px solid #7d68c7;padding:8px 11px;margin:12px 0;line-height:1.4}.tariffs{margin:10px 0 0}.sources{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0 0;font-size:13px}.sources a{color:#55408e;text-decoration:underline;text-underline-offset:3px}.small-map{display:inline-flex;align-items:center;gap:4px}.viewer-foot{border-top:1px solid #d3ced6;background:var(--paper)}.share{border:0;padding:8px 0}.venue-nav{display:flex;gap:7px}.venue-nav button:last-child{background:var(--ink);color:white;width:auto;border-radius:24px;padding:0 14px;font-size:14px;border-color:var(--ink)}.venue-nav button:last-child:hover{background:#423c4d}
+.toast{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);background:#24212b;color:#fff;padding:11px 17px;border-radius:7px;font-size:14px;box-shadow:0 4px 20px #0004;max-width:90vw}.viewer-shell .toast{position:absolute}.share-fallback{margin:0 0 9px;width:100%;padding:7px;font:13px var(--mono)}
+@media(min-width:1500px){.hero-grid{gap:90px}.feature-shot{aspect-ratio:1.9}}
+@media(max-width:1100px){.wrap{width:calc(100% - 64px)}.hero-grid{gap:30px;grid-template-columns:.94fr 1.06fr}.hero h1{font-size:8.7vw}.stamp{font-size:18px}.ticket-foot{gap:10px;padding:10px 13px}.cards{gap:18px 12px}.card-body{padding:13px 11px 8px}.card-bottom{margin:3px 11px 0}.card-rate b{font-size:15px}.comparison table{min-width:980px}.comparison .table-scroll th:first-child{position:sticky;left:0;z-index:1;background:#242229}.comparison .pinned th:first-child{background:#2c3024}.comparison .table-scroll thead th:first-child{background:#201f25}.scroll-hint{display:block;color:#bfb9c9;font-size:12px;margin:0 0 6px}}
+@media(max-width:850px){.wrap{width:calc(100% - 48px)}.mast-inner{min-height:64px;gap:24px}.mast nav{gap:20px}.hero-grid{gap:22px}.hero-copy>p{font-size:16px}.hero-actions{gap:7px}.hero-actions .btn{font-size:13px;padding:11px 13px}.hero h1{margin-top:19px}.issue{font-size:11px;letter-spacing:.4px}.ticket-bars{width:32px}.ticket-foot{min-height:61px}.feature-shot{aspect-ratio:1.55}.feature-stage{margin-right:1px}.stamp{right:-8px;top:18px;padding:5px 8px;font-size:14px}.photo-switch{left:7px;top:8px}.photo-switch button{padding:6px 8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.card-body{padding:15px 15px 10px}.card-bottom{margin:3px 15px 0}.card h3{font-size:25px}.viewer-body{gap:16px;padding:17px}.thumbs button img{width:39px;height:29px}.photo-credit{font-size:11px}.slide-kicker{font-size:11px}.advance{width:125px}}
+@media(max-width:650px){.wrap{width:calc(100% - 36px)}.mast-inner{min-height:61px;gap:10px}.brand{gap:8px;font-size:16px}.logomark{width:29px;height:29px;border-radius:7px}.logomark i{height:16px;width:5px}.logomark i:nth-child(2){height:10px;margin-top:6px}.mast nav{display:none}.mini-play{margin-left:auto;padding:7px 11px;font-size:13px}.hero-grid{grid-template-columns:1fr;gap:25px;padding-top:29px;padding-bottom:33px}.hero h1{font-size:clamp(66px,15.2vw,91px);margin:17px 0 14px;line-height:.88}.hero-copy>p{margin:0 0 19px;max-width:440px;font-size:16px}.hero-actions .btn{min-height:41px;font-size:14px}.feature-stage{margin:0 9px 0 4px;padding:3px 6px 5px 0}.feature-stage:before{inset:-8px -15px 13px 40%}.feature-shot{aspect-ratio:2.05}.poster-shadow{inset:7px 1px 3px 4px}.ticket-foot{min-height:55px;padding:8px 12px}.ticket-title b{font-size:22px}.ticket-title span{font-size:12px}.ticket-id{padding:4px 6px;font-size:11px}.ticket-bars{width:42px;height:23px}.stamp{font-size:15px;right:-8px;top:12px}.feature-poster{transform:rotate(-1.5deg)}
+.catalog,.comparison{padding:35px 0}.section-head h2{font-size:39px}.section-title{gap:8px}.section-head{gap:8px}.view-mode{display:none}.filter-row{margin:17px 0 16px;align-items:flex-start;gap:8px}.filters{gap:5px}.filter{padding:7px 11px;font-size:13px}.result-count{display:none}.cards{gap:15px 10px}.card{border-radius:8px}.card-img{aspect-ratio:1.28}.card-body{padding:11px 9px 8px}.card h3{font-size:clamp(18px,4.5vw,25px);letter-spacing:-.8px;margin:5px 0 7px}.kind{font-size:10px;letter-spacing:0}.card-loc{font-size:12px;line-height:1.23;align-items:flex-start}.card-loc .icon{width:12px;height:12px;margin-top:1px}.card-numbers{font-size:11px;gap:4px;margin-top:9px}.card-numbers span{padding:3px 4px}.card-bottom{margin:1px 9px 0;padding:9px 0;gap:3px}.card-rate b{font-size:13px;letter-spacing:-.25px}.card-rate small{font-size:10px}.checkpick{min-width:29px;height:29px}.index-flag{left:5px;top:5px;font-size:10px;padding:4px 5px}.status-flag{right:4px;top:5px;font-size:10px;padding:4px 5px}.status-flag.closed{max-width:76px;text-align:center}.catalog-foot{margin-top:17px}.download{font-size:12px;padding:8px 10px;min-height:37px}.comparison-intro{font-size:15px;margin-top:13px}.compare-controls{align-items:flex-start;gap:10px}.seg button{font-size:13px;padding:6px 10px}.sort{font-size:12px}.footer-inner{gap:14px}.footer-inner>span{order:3;flex-basis:100%}.offline{font-size:13px}
+dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;border-radius:0}.viewer-shell{height:100dvh;max-height:100dvh}.viewer-top,.viewer-foot{padding:8px 14px}.viewer-top{padding-top:max(8px,env(safe-area-inset-top))}.viewer-foot{padding-bottom:max(8px,env(safe-area-inset-bottom))}.viewer-body{display:block;padding:13px 15px 19px;flex:1}.visual-panel{position:static}.slide-photo{aspect-ratio:1.84}.thumb-line{margin-top:5px}.thumbs button img{width:37px;height:24px}.thumbs{gap:4px}.slide-info{margin-top:15px}.slide-info h2{font-size:35px;margin:5px 0 7px}.slide-info>p{font-size:15px}.slide-tabs{margin-top:11px}.advance{width:89px}.slide-count{font-size:12px}.viewer-foot button{font-size:13px}.share{font-size:12px}.venue-nav{gap:5px}.venue-nav button:last-child{font-size:12px;padding:0 10px}.photo-nav button{width:33px;height:32px}}
+@media(max-width:370px){.wrap{width:calc(100% - 26px)}.card-numbers{display:grid;grid-template-columns:auto auto;justify-content:start}.card-numbers span{font-size:10px}.filter{padding:7px 9px}.card-rate b{font-size:12px}.ticket-bars{width:30px}.advance{width:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.mast,.hero-actions,.feature-stage:before,.photo-switch,.filters,.result-count,.view-mode,.catalog-foot,.checkpick,.compare-controls,.download,footer,dialog,.scroll-hint,.toast{display:none!important}.hero,.comparison,.catalog{background:white!important;color:#111!important}.hero-grid{padding:20px 0}.hero-copy>p,.source-note,.comparison-intro,.comparison td:last-child,.comparison thead th,.table-sub,.comp-source{color:#333!important}.hero h1 em,.comparison .section-title h2{color:#111}.wrap{width:96%}.hero h1{font-size:62px}.cards{grid-template-columns:repeat(4,1fr)}.card{break-inside:avoid}.catalog,.comparison{padding:18px 0}.comparison table{min-width:0!important;font-size:10px}.comparison th,.comparison td{min-width:0!important;padding:5px!important}.comparison .table-scroll th:first-child{position:static!important;background:white!important}.table-scroll{overflow:visible}.comparison{break-before:page}.section-head h2{font-size:32px}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8c0-1 1-1.6 1.8-1.1l13.1 8.1a1.4 1.4 0 0 1 0 2.4L7.8 21.3c-.8.5-1.8-.1-1.8-1.1z"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 9v11"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2.6-2.6L14 4.7a4 4 0 0 1 5.6 5.6l-3.1 3.1a4 4 0 0 1-5.6 0m2.2-2.8a4 4 0 0 0-5.6 0l-3.1 3.1a4 4 0 0 0 5.6 5.6l1.5-1.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.2 9.5c0 5-7.2 11.4-7.2 11.4S4.8 14.5 4.8 9.5a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol></svg>
+<a class="skip" href="#catalog">Перейти к площадкам</a>
+<header class="mast" id="start">
+  <div class="wrap mast-inner">
+    <a class="brand" href="#start" aria-label="Где собираемся? На главную"><span class="logomark" aria-hidden="true"><i></i><i></i></span><span>Где собираемся?</span></a>
+    <nav aria-label="Разделы гида"><a href="#catalog">Площадки</a><a href="#compare">Сравнение</a></nav>
+    <a class="mini-play" href="#loft-1" data-open="1"><svg class="icon"><use href="#i-play"/></svg> Режим показа</a>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="main-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="issue mono"><span class="live-line"></span> Гид по площадкам <span aria-hidden="true">/</span> 09.12.26</div>
+      <h1 id="main-title"><span>Лофты</span><em>Москвы</em></h1>
+      <p>Восемь мест для встречи. От бильярда на Алексеевской до вечеринки на террасе 38-го этажа.</p>
+      <div class="hero-actions"><a class="btn lime" href="#loft-1" data-open="1"><svg class="icon"><use href="#i-play"/></svg> Смотреть подборку</a><a class="btn ghost" href="#compare"><svg class="icon"><use href="#i-table"/></svg> Сравнить</a></div>
+    </div>
+    <div class="feature-stage">
+      <div class="poster-shadow" aria-hidden="true"></div>
+      <div class="feature-poster">
+        <a class="feature-shot" href="#loft-1" data-open="1" aria-label="Открыть «Проспект»"><img id="hero-photo" src="media/1-1.webp" data-asset="media/1-1.webp" width="900" height="600" alt="Вечерний свет в зале «Проспект» с бильярдом" fetchpriority="high"></a>
+        <div class="photo-switch" aria-label="Освещение в «Проспекте»">
+          <button type="button" data-light="2" aria-pressed="false">День</button><button type="button" data-light="1" aria-pressed="true">Вечер</button>
+        </div>
+        <span class="stamp"><svg class="icon"><use href="#i-check"/></svg> Оставляем</span>
+        <div class="ticket-foot">
+          <div class="ticket-id mono">№ 01</div><div class="ticket-title"><b>Проспект</b><span>Алексеевская, 5 мин пешком</span></div><div class="ticket-bars" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="catalog" id="catalog" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <div class="section-head"><div class="section-title"><h2 id="catalog-title">Площадки</h2><span class="count mono">08</span></div><span class="view-mode mono"><svg class="icon"><use href="#i-grid"/></svg> По списку</span></div>
+    <div class="filter-row">
+      <div class="filters" role="group" aria-label="Формат мероприятия"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Игры" aria-pressed="false">Игры</button><button type="button" class="filter" data-filter="Танцы" aria-pressed="false">Танцы</button><button type="button" class="filter" data-filter="Ужин" aria-pressed="false">Ужин</button><button type="button" class="filter" data-filter="Встречи" aria-pressed="false">Встречи</button></div>
+      <div id="result-count" class="result-count" aria-live="polite">Показано 8 из 8</div>
+    </div>
+    <div id="cards" class="cards"><article class="card main-pick" data-card="1">
+  <a class="card-link" href="#loft-1" data-open="1" aria-label="Открыть площадку № 1, Проспект">
+    <span class="card-img"><img data-asset="media/1-1.webp" src="media/1-1.webp" alt="Вечерний свет в зале с бильярдом" width="900" height="600" loading="lazy"><span class="index-flag">01</span><span class="status-flag">Оставляем</span></span>
+    <div class="card-body"><div class="kind">Бильярд и игры</div><h3>Проспект</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Алексеевская, 5 мин</span></div>
+      <div class="card-numbers"><span>120 м²</span><span>до 100 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 10 000 ₽</b><small>за дневной пакет</small></div>
+   <button type="button" class="checkpick" data-pick="1" aria-pressed="true" aria-label="Сравнить Проспект"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+</article>
+<article class="card" data-card="2">
+  <a class="card-link" href="#loft-2" data-open="2" aria-label="Открыть площадку № 2, Лаборатория">
+    <span class="card-img"><img data-asset="media/2-1.webp" src="media/2-1.webp" alt="Неоновый зал с бассейном из шариков" width="900" height="600" loading="lazy"><span class="index-flag">02</span></span>
+    <div class="card-body"><div class="kind">Неон и танцы</div><h3>Лаборатория</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Курская, 15 мин</span></div>
+      <div class="card-numbers"><span>120 м²</span><span>до 60 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 2 500 ₽</b><small>за час</small></div>
+   <button type="button" class="checkpick" data-pick="2" aria-pressed="false" aria-label="Сравнить Лаборатория"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article>
+<article class="card" data-card="3">
+  <a class="card-link" href="#loft-3" data-open="3" aria-label="Открыть площадку № 3, Белый лофт">
+    <span class="card-img"><img data-asset="media/3-1.webp" src="media/3-1.webp" alt="Ряды стульев перед экраном" width="900" height="600" loading="lazy"><span class="index-flag">03</span></span>
+    <div class="card-body"><div class="kind">Встречи и выступления</div><h3>Белый лофт</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Верхние Котлы, 3 мин</span></div>
+      <div class="card-numbers"><span>155 м²</span><span>до 100 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 4 000 ₽</b><small>за час по карточке</small></div>
+   <button type="button" class="checkpick" data-pick="3" aria-pressed="false" aria-label="Сравнить Белый лофт"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article>
+<article class="card" data-card="4">
+  <a class="card-link" href="#loft-4" data-open="4" aria-label="Открыть площадку № 4, Pomelo">
+    <span class="card-img"><img data-asset="media/4-1.webp" src="media/4-1.webp" alt="Общий стол и экран в зале" width="900" height="600" loading="lazy"><span class="index-flag">04</span></span>
+    <div class="card-body"><div class="kind">Камерные встречи</div><h3>Pomelo</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Павелецкая, 8 мин</span></div>
+      <div class="card-numbers"><span>65 м²</span><span>до 40 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 2 300 ₽</b><small>за час</small></div>
+   <button type="button" class="checkpick" data-pick="4" aria-pressed="false" aria-label="Сравнить Pomelo"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article>
+<article class="card" data-card="5">
+  <a class="card-link" href="#loft-5" data-open="5" aria-label="Открыть площадку № 5, Фанерка">
+    <span class="card-img"><img data-asset="media/5-1.webp" src="media/5-1.webp" alt="Зал с окнами и красными шторами" width="900" height="600" loading="lazy"><span class="index-flag">05</span></span>
+    <div class="card-body"><div class="kind">Ужин и съёмка</div><h3>Фанерка</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Бауманская, 10 мин</span></div>
+      <div class="card-numbers"><span>120 м²</span><span>до 50 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 7 000 ₽</b><small>за час</small></div>
+   <button type="button" class="checkpick" data-pick="5" aria-pressed="false" aria-label="Сравнить Фанерка"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article>
+<article class="card" data-card="6">
+  <a class="card-link" href="#loft-6" data-open="6" aria-label="Открыть площадку № 6, Панорамный">
+    <span class="card-img"><img data-asset="media/6-1.webp" src="media/6-1.webp" alt="Неон у панорамных окон" width="900" height="600" loading="lazy"><span class="index-flag">06</span></span>
+    <div class="card-body"><div class="kind">Караоке до утра</div><h3>Панорамный</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Бауманская, 10 мин</span></div>
+      <div class="card-numbers"><span>110 м²</span><span>до 45 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 2 500 ₽</b><small>за час по карточке</small></div>
+   <button type="button" class="checkpick" data-pick="6" aria-pressed="false" aria-label="Сравнить Панорамный"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article>
+<article class="card closed" data-card="7">
+  <a class="card-link" href="#loft-7" data-open="7" aria-label="Открыть площадку № 7, AIR FLEX">
+    <span class="card-img"><img data-asset="media/7-1.webp" src="media/7-1.webp" alt="Неоновая вывеска AIR FLEX в зале" width="900" height="600" loading="lazy"><span class="index-flag">07</span><span class="status-flag closed">Временно закрыт</span></span>
+    <div class="card-body"><div class="kind">Бар и танцпол</div><h3>AIR FLEX</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Красносельская, 5 мин</span></div>
+      <div class="card-numbers"><span>80 м²</span><span>до 40 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>Временно закрыт</b><small>по отметке площадки</small></div>
+   <button type="button" class="checkpick" data-pick="7" aria-pressed="false" aria-label="Сравнить AIR FLEX"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article>
+<article class="card" data-card="8">
+  <a class="card-link" href="#loft-8" data-open="8" aria-label="Открыть площадку № 8, 38 этаж">
+    <span class="card-img"><img data-asset="media/8-1.webp" src="media/8-1.webp" alt="Вид с открытой террасы" width="900" height="600" loading="lazy"><span class="index-flag">08</span></span>
+    <div class="card-body"><div class="kind">Терраса над городом</div><h3>38 этаж</h3>
+      <div class="card-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Ломоносовский проспект, 10 мин</span></div>
+      <div class="card-numbers"><span>280 м²</span><span>до 120 гостей</span></div>
+    </div>
+  </a>
+  <div class="card-bottom"><div class="card-rate"><b>от 15 000 ₽</b><small>за час</small></div>
+   <button type="button" class="checkpick" data-pick="8" aria-pressed="false" aria-label="Сравнить 38 этаж"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+</article></div>
+    <div class="catalog-foot"><a class="plain-link" href="#compare" id="jump-selection"><svg class="icon"><use href="#i-table"/></svg> Сравнить отмеченные <span class="quantity">1</span></a></div>
+  </div>
+</section>
+<section class="comparison" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="section-head"><div class="section-title"><h2 id="compare-title">Сравнение</h2></div><a class="btn download" href="lofts.xlsx" data-book download="Сравнение_лофтов.xlsx"><svg class="icon"><use href="#i-download"/></svg> Скачать Excel</a></div>
+    <p class="comparison-intro">Вместимость и места за столами указаны отдельно. У «Проспекта» цена за компанию, у остальных открытых площадок — за час.</p>
+    <div class="compare-controls"><div class="seg" role="group" aria-label="Строки сравнения"><button type="button" data-scope="all" aria-pressed="true">Все восемь</button><button type="button" data-scope="chosen" aria-pressed="false">Отмеченные <span class="quantity">1</span></button></div><label class="sort">Порядок <select id="sort"><option value="order">По списку</option><option value="capacity">По вместимости</option><option value="walk">Ближе к метро</option></select></label></div>
+    <p class="scroll-hint">Таблицу можно листать по горизонтали.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Сравнительная таблица восьми площадок"><table><caption class="sr">Площадки, вместимость, рассадка, цены, минимальная аренда и условия</caption><thead><tr><th scope="col">Лофт</th><th scope="col">От метро</th><th scope="col" class="n">Гостей<br>до</th><th scope="col" class="n">Банкет,<br>мест</th><th scope="col">Аренда</th><th scope="col">Минимум</th><th scope="col">Что учесть</th></tr></thead><tbody id="table-body"><tr data-row="1" class="pinned">
+  <th scope="row"><span class="table-title"><span class="row-id">01</span><a href="#loft-1" data-open="1">Проспект</a></span><span class="row-status">Оставляем</span><a class="comp-source" href="https://www.loft2rent.ru/loft/83754/84266/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Алексеевская<span class="table-sub">5 мин пешком</span></td><td class="n">100</td><td class="n">100</td>
+  <td>от 10 000 ₽<span class="table-sub">за дневной пакет</span></td><td>Пакет на компанию</td><td>В декабре дороже. Цена зависит от размера компании.</td></tr>
+<tr data-row="2" class="">
+  <th scope="row"><span class="table-title"><span class="row-id">02</span><a href="#loft-2" data-open="2">Лаборатория</a></span><a class="comp-source" href="https://www.loft2rent.ru/loft/18038/78809/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Курская<span class="table-sub">15 мин пешком</span></td><td class="n">60</td><td class="n">30</td>
+  <td>от 2 500 ₽<span class="table-sub">за час</span></td><td>4 ч, в пт и сб 6 ч</td><td>Уборка от 3 000 ₽ и возвратный залог 10 000 ₽.</td></tr>
+<tr data-row="3" class="">
+  <th scope="row"><span class="table-title"><span class="row-id">03</span><a href="#loft-3" data-open="3">Белый лофт</a></span><a class="comp-source" href="https://www.loft2rent.ru/loft/1555/41060/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Верхние Котлы<span class="table-sub">3 мин пешком</span></td><td class="n">100</td><td class="n">70 в карточке</td>
+  <td>от 4 000 ₽<span class="table-sub">за час по карточке</span></td><td>Минимум часов уточнить</td><td>Банкет на 60–70 гостей по разным источникам. Уборка 2 500 ₽.</td></tr>
+<tr data-row="4" class="">
+  <th scope="row"><span class="table-title"><span class="row-id">04</span><a href="#loft-4" data-open="4">Pomelo</a></span><a class="comp-source" href="https://www.loft2rent.ru/loft/29857/75517/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Павелецкая<span class="table-sub">8 мин пешком</span></td><td class="n">40</td><td class="n">40</td>
+  <td>от 2 300 ₽<span class="table-sub">за час</span></td><td>Будни 3 ч, выходные 5 ч</td><td>Для декабря и особых дат отдельная сетка цен.</td></tr>
+<tr data-row="5" class="">
+  <th scope="row"><span class="table-title"><span class="row-id">05</span><a href="#loft-5" data-open="5">Фанерка</a></span><a class="comp-source" href="https://www.loft2rent.ru/loft/224263/224324/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Бауманская<span class="table-sub">10 мин пешком</span></td><td class="n">50</td><td class="n">40</td>
+  <td>от 7 000 ₽<span class="table-sub">за час</span></td><td>3 ч, пт и сб с 17:00 — 5 ч</td><td>Уборка 3 000 ₽. В декабре динамические цены.</td></tr>
+<tr data-row="6" class="">
+  <th scope="row"><span class="table-title"><span class="row-id">06</span><a href="#loft-6" data-open="6">Панорамный</a></span><a class="comp-source" href="https://www.loft2rent.ru/loft/30979/196803/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Бауманская<span class="table-sub">10 мин пешком</span></td><td class="n">45</td><td class="n">30</td>
+  <td>от 2 500 ₽<span class="table-sub">за час по карточке</span></td><td>На обычную бронь уточнить</td><td>Суббота 23:00–09:00 — пакет 25 000 ₽.</td></tr>
+<tr data-row="7" class="paused">
+  <th scope="row"><span class="table-title"><span class="row-id">07</span><a href="#loft-7" data-open="7">AIR FLEX</a></span><span class="row-status">Временно закрыт</span><a class="comp-source" href="https://www.loft2rent.ru/loft/197322/198857/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Красносельская<span class="table-sub">5 мин пешком</span></td><td class="n">40</td><td class="n">30</td>
+  <td>Временно закрыт<span class="table-sub">по отметке площадки</span></td><td>Бронь на паузе</td><td>Дата открытия не указана.</td></tr>
+<tr data-row="8" class="">
+  <th scope="row"><span class="table-title"><span class="row-id">08</span><a href="#loft-8" data-open="8">38 этаж</a></span><a class="comp-source" href="https://www.loft2rent.ru/loft/224529/224551/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
+  <td>Ломоносовский проспект<span class="table-sub">10 мин пешком</span></td><td class="n">120</td><td class="n">50</td>
+  <td>от 15 000 ₽<span class="table-sub">за час</span></td><td>4 ч</td><td>Фуршет по описанию на 80–100. За 4 часа от 60 000 ₽.</td></tr></tbody></table></div>
+    <p class="empty" id="empty" hidden>Пока ничего не отмечено. Выбери площадки в каталоге или нажми «Все восемь».</p>
+    <p class="source-note">Условия проверены 9 декабря 2026 года. Цены приведены по объявлениям и сайтам площадок. Стоимость и свободное время на конкретную дату подтверждает владелец.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#start"><span class="logomark" aria-hidden="true"><i></i><i></i></span>Где собираемся?</a><span>Фотографии площадок с Loft2Rent</span><button class="offline" type="button" id="save-html"><svg class="icon"><use href="#i-download"/></svg> Скачать HTML</button></div></footer>
+<dialog id="viewer" aria-labelledby="slide-title">
+  <div class="viewer-shell">
+    <div class="viewer-top"><div class="slide-count mono" id="slide-count"></div><div class="advance" aria-hidden="true" id="advance"></div><button id="close-viewer" class="icon-button" aria-label="Закрыть показ"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="viewer-body" id="viewer-body">
+      <div class="visual-panel"><div class="slide-photo"><img id="slide-photo" alt=""><div class="photo-nav"><button id="prev-photo" type="button" aria-label="Предыдущее фото"><svg class="icon"><use href="#i-left"/></svg></button><span id="photo-count" class="mono"></span><button id="next-photo" type="button" aria-label="Следующее фото"><svg class="icon"><use href="#i-right"/></svg></button></div></div><div class="thumb-line"><div id="thumbs" class="thumbs"></div><span class="photo-credit">Фото с Loft2Rent</span></div></div>
+      <article class="slide-info"><div id="slide-kicker" class="slide-kicker"></div><h2 id="slide-title"></h2><p id="slide-intro"></p><div id="slide-tabs" class="slide-tabs" role="group" aria-label="Данные площадки"><button type="button" data-panel="about" aria-pressed="true">О лофте</button><button type="button" data-panel="rent" aria-pressed="false">Цены и условия</button></div><div id="slide-content"></div></article>
+    </div>
+    <div class="viewer-foot"><button id="share" type="button" class="share"><svg class="icon"><use href="#i-link"/></svg> Ссылка на лофт</button><div class="venue-nav"><button id="prev-venue" aria-label="Предыдущий лофт"><svg class="icon"><use href="#i-left"/></svg></button><button id="next-venue"><span>Следующий лофт</span><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+    <span class="sr" id="viewer-live" aria-live="polite"></span>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript">Для просмотра слайдов включите JavaScript. Все исходные объявления доступны по ссылкам в сравнительной таблице.</p></noscript>
+<script id="venues-data" type="application/json">[{"id":1,"name":"Проспект","operator":"Лофт PROSPECT","theme":"Бильярд и игры","summary":"Бильярдный стол, проектор и диваны у кирпичной стены. Можно разбиться на команды для настольного тенниса или устроить караоке.","formats":["Игры","Танцы"],"metro":"Алексеевская","moreMetro":"Рижская","walk":5,"address":"просп. Мира, 101, стр. 2","area":120,"areaLine":"120 м² в параметрах, 100 м² в заголовке объявления.","cap":100,"banquet":100,"theater":null,"capacityNote":"В карточке заявлено до 100 гостей, в том числе при банкетной рассадке.","rate":"от 10 000 ₽ за пакет","rateShort":"от 10 000 ₽","rateUnit":"за дневной пакет","min":"Пакет на компанию","tariffs":[["Пн–чт, 10:00–18:00","10 000 ₽ за компанию до 15 гостей. Сверх этого числа по 400 ₽ с человека."],["Пн–чт, вечер до 01:00","От 15 000 ₽ до 25 гостей. Каждый следующий гость добавляет 600 ₽."],["Пятница и выходные","Пятница от 27 000 ₽. Суббота до 19:00 — 15 000 ₽ до 25 гостей, с 19:30 — от 25 000 ₽ до 30 гостей. Воскресенье от 25 000 ₽."]],"costNote":"В декабре дороже. Цену на дату нужно запросить у площадки. Вверху объявления стоит 1 000 ₽/ч, в описании владелец приводит пакетные тарифы.","extras":"Свой алкоголь со сбором 100–200 ₽ за бутылку по виду напитка, либо 1 000 ₽ за весь алкоголь.","food":"Можно со своей едой и напитками.","equipment":"Бильярд, настольный теннис и футбол, караоке, проектор, приставка.","feature":"Есть отдельный вход, после 23:00 можно шуметь.","tableNote":"В декабре дороже. Цена зависит от размера компании.","photos":[7,5,9,3],"captions":["Вечерний свет в зале с бильярдом","Бильярдный стол и экран при дневном свете","Зона со столами и диванами","Общий вид зала"],"url":"https://www.loft2rent.ru/loft/83754/84266/"},{"id":2,"name":"Лаборатория","operator":"BOGEMA","theme":"Неон и танцы","summary":"Под ультрафиолетом светятся формулы на стенах и белая одежда гостей. У экрана есть бассейн с шариками, за баром готовят лёд.","formats":["Танцы","Игры"],"metro":"Курская","moreMetro":"Пролетарская","walk":15,"address":"Слободской пер., 6, стр. 3","area":120,"cap":60,"banquet":30,"theater":null,"capacityNote":"До 60 гостей на вечеринке. За банкетными столами 30 мест.","rate":"от 2 500 ₽/ч","rateShort":"от 2 500 ₽","rateUnit":"за час","min":"4 ч, в пт и сб 6 ч","tariffs":[["Пн–чт","2 500 ₽/ч, минимум 4 часа."],["Пт и сб","4 500 ₽/ч, минимум 6 часов."],["Воскресенье","3 000 ₽/ч, минимум 4 часа."]],"costNote":"Минимум в будни с уборкой от 13 000 ₽, в пятницу и субботу от 30 000 ₽. Отдельно вносится возвратный залог.","extras":"Уборка от 3 000 ₽. Возвратный залог 10 000 ₽. При 60 гостях обязательна охрана за 7 500 ₽.","food":"Можно со своей едой и алкоголем. Пробкового сбора нет.","equipment":"Ультрафиолет, экран 4 м, PlayStation 5, караоке, DJ-стойка.","feature":"Громкую музыку разрешают круглосуточно. Вход без пропусков, есть лифт.","tableNote":"Уборка от 3 000 ₽ и возвратный залог 10 000 ₽.","photos":[1,2,9,5],"captions":["Неоновый зал с бассейном из шариков","Подсветка и экран в основном зале","Игровая зона со столом","Барная стойка при обычном освещении"],"url":"https://www.loft2rent.ru/loft/18038/78809/"},{"id":3,"name":"Белый лофт","operator":"Only You","theme":"Встречи и выступления","summary":"Светлый зал с рядами стульев перед экраном и верандой для перерыва. Для выступления есть микрофоны и пульт, для кофе-брейка — барная стойка.","formats":["Встречи","Ужин"],"metro":"Верхние Котлы","moreMetro":"Нагатинская, Тульская","walk":3,"address":"Варшавское ш., 33, стр. 13","area":155,"areaLine":"В выбранной карточке 155 м². На сайте Only You указана общая площадь лофта 180 м².","cap":100,"banquet":70,"theater":null,"capacityNote":"До 100 гостей на фуршете. Для банкета Loft2Rent указывает 70 мест, сам Only You — до 60.","rate":"от 4 000 ₽/ч в карточке","rateShort":"от 4 000 ₽","rateUnit":"за час по карточке","min":"Минимум часов уточнить","tariffs":[["В карточке Loft2Rent","От 4 000 ₽/ч. Рядом приведён диапазон 3 500–7 000 ₽/ч."],["На сайте Only You","От 3 500 ₽/ч. Для конкретного формата и даты нужен расчёт."]],"costNote":"У владельца и агрегатора различаются стартовая ставка и число мест за столами. Для банкета больше чем на 60 гостей стоит подтвердить схему рассадки.","extras":"По сайту лофта уборка 2 500 ₽ обязательна. Страховой депозит применяется, если мероприятие заканчивается после 03:00.","food":"Своя еда и алкоголь разрешены без пробкового сбора.","equipment":"Проектор, экран, микрофоны, микшер, доска и флипчарт.","feature":"От МЦК Верхние Котлы 3 минуты пешком. На площадке есть веранда.","tableNote":"Банкет на 60–70 гостей по разным источникам. Уборка 2 500 ₽.","photos":[2,1,7,10],"captions":["Ряды стульев перед экраном","Светлый зал с диванами","Оборудование и подсветка","Зона отдыха с гирляндами"],"url":"https://www.loft2rent.ru/loft/1555/41060/","extraSources":[["Сайт Only You","https://on1y.ru/"]]},{"id":4,"name":"Pomelo","operator":"Citrus Hall","theme":"Камерные встречи","summary":"Пять окон, общий стол, диваны и отдельная комната для кофе. Мебель можно переставить, а у ведущего есть двухметровая доска.","formats":["Встречи","Ужин"],"metro":"Павелецкая","moreMetro":"","walk":8,"address":"Садовническая ул., 78, стр. 5","area":65,"cap":40,"banquet":40,"theater":25,"capacityNote":"До 40 гостей за столами. Для выступления с рассадкой рядами предусмотрено 25 мест.","rate":"от 2 300 ₽/ч","rateShort":"от 2 300 ₽","rateUnit":"за час","min":"Будни 3 ч, выходные 5 ч","tariffs":[["Пн–чт, 10:00–00:00","2 300 ₽/ч."],["Пт–вс, 10:00–00:00","4 500 ₽/ч."],["Ночь, 00:00–10:00","5 850 ₽/ч для брони, начинающейся в пятницу, субботу или воскресенье."]],"costNote":"В декабре и в специальные даты действует отдельный календарь цен. При обычном тарифе три часа в пн–чт стоят 6 900 ₽.","extras":"Вода, чай и одноразовые стаканы включены. Величина пробкового сбора в карточке не указана.","food":"Можно со своей едой и напитками. Есть кухня.","equipment":"Маркерная доска 2 м, флипчарт, диваны и модульный пол.","feature":"Есть отдельная зона отдыха. В карточке отмечен затруднённый доступ для маломобильных гостей.","tableNote":"Для декабря и особых дат отдельная сетка цен.","photos":[2,7,4,9],"captions":["Общий стол и экран в зале","Мягкая зона у окна","Рассадка за большим столом","Отдельная зона отдыха"],"url":"https://www.loft2rent.ru/loft/29857/75517/"},{"id":5,"name":"Фанерка","operator":"Фанерка Мультиспейс","theme":"Ужин и съёмка","summary":"Солнце проходит через высокие окна и красные шторы. Есть длинные столы, барная стойка и второй уровень, где можно устроить лаунж.","formats":["Ужин","Встречи","Танцы"],"metro":"Бауманская","moreMetro":"","walk":10,"address":"ул. Фридриха Энгельса, 46, стр. 2","area":120,"cap":50,"banquet":40,"theater":40,"capacityNote":"До 50 гостей. За столами и при рассадке рядами по 40 мест.","rate":"от 7 000 ₽/ч","rateShort":"от 7 000 ₽","rateUnit":"за час","min":"3 ч, пт и сб с 17:00 — 5 ч","tariffs":[["Пн–чт","7 000 ₽/ч или 50 000 ₽ за 12 часов."],["Пт–вс","10 000 ₽/ч или 75 000 ₽ за 12 часов."],["Минимум аренды","Обычно 3 часа. В пятницу и субботу с 17:00 минимум 5 часов."]],"costNote":"В декабре цена меняется в зависимости от даты. В обычный будний день три часа с уборкой стоят 24 000 ₽.","extras":"Уборка 3 000 ₽. Для брони нужна предоплата 50%.","food":"Можно со своей едой и напитками. Размер возможного сбора уточняется.","equipment":"Проектор, колонка, микрофоны, посуда, барная стойка.","feature":"Потолки 7 м. В карточке отмечены платная парковка и затруднённый доступ для маломобильных гостей.","tableNote":"Уборка 3 000 ₽. В декабре динамические цены.","photos":[1,3,5,2],"captions":["Зал с окнами и красными шторами","Лестница на второй уровень","Столы и барная зона","Детали интерьера"],"url":"https://www.loft2rent.ru/loft/224263/224324/","extraSources":[["Тарифы площадки","https://fanerkamultispace.ru/price"],["Что входит в аренду","https://fanerkamultispace.ru/vhoditvstoimost"]]},{"id":6,"name":"Панорамный","operator":"Лофт Пространство","theme":"Караоке до утра","summary":"Большие окна, неоновая подсветка и караоке. Можно накрыть стол со своей едой и оставить место для танцпола.","formats":["Танцы","Игры","Ужин"],"metro":"Бауманская","moreMetro":"Красносельская","walk":10,"address":"Нижняя Красносельская ул., 35, стр. 59","area":110,"cap":45,"banquet":30,"theater":40,"capacityNote":"До 45 гостей. Банкет на 30 человек, рассадка рядами на 40.","rate":"от 2 500 ₽/ч","rateShort":"от 2 500 ₽","rateUnit":"за час по карточке","min":"На обычную бронь уточнить","tariffs":[["Почасовая аренда","В карточке ставка от 2 500 ₽/ч и диапазон 4 000–12 000 ₽/ч. Итог зависит от даты."],["Субботняя ночь","25 000 ₽ с 23:00 субботы до 09:00 воскресенья."]],"costNote":"Для ночной вечеринки в карточке есть отдельный пакет. Условия его применения на выбранную дату стоит подтвердить.","extras":"Оборудование входит в аренду. Посуда и бокалы по запросу.","food":"Свою еду и напитки можно принести бесплатно. Пробкового сбора нет.","equipment":"Караоке, проектор, JBL PartyBox 300, светомузыка и настольные игры.","feature":"Владелец разрешает громкую музыку без ограничения по времени.","tableNote":"Суббота 23:00–09:00 — пакет 25 000 ₽.","photos":[4,2,3,7],"captions":["Неон у панорамных окон","Зал с проектором","Кресла у окна","Банкетная сервировка"],"url":"https://www.loft2rent.ru/loft/30979/196803/"},{"id":7,"name":"AIR FLEX","operator":"Igloo Bar Loft","theme":"Бар и танцпол","closed":true,"summary":"Индустриальный зал с зеркальной стеной и металлической барной стойкой. Карточка сохранена для сравнения интерьеров.","formats":["Танцы","Ужин"],"metro":"Красносельская","moreMetro":"","walk":5,"address":"Нижняя Красносельская ул., 35, стр. 59","area":80,"cap":40,"banquet":30,"theater":null,"capacityNote":"В карточке указаны 40 гостей и 30 банкетных мест.","rate":"Временно не работает","rateShort":"Временно закрыт","rateUnit":"по отметке площадки","min":"Бронь на паузе","tariffs":[["Статус","В карточке Loft2Rent стоит отметка «временно не работает». Срок возобновления не указан."],["Справочная цена","В объявлении сохранилась ставка от 3 500 ₽/ч. Актуального предложения на аренду нет."]],"costNote":"Если понравился именно этот интерьер, сначала стоит уточнить дату открытия.","extras":"Условия после открытия уточняются.","food":"Карточка допускает свою еду. Указания по алкоголю противоречат друг другу.","equipment":"Зеркальная стена, неоновая стойка, сцена и экран.","feature":"Находится по тому же адресу, что и «Панорамный». Это другой зал.","tableNote":"Дата открытия не указана.","photos":[2,1,4,8],"captions":["Неоновая вывеска AIR FLEX в зале","Общий вид индустриального зала","Бар с цветной подсветкой","Площадка с экраном"],"url":"https://www.loft2rent.ru/loft/197322/198857/"},{"id":8,"name":"38 этаж","operator":"38floor / 38этаж","theme":"Терраса над городом","summary":"Пентхаус на Мосфильмовской с видом на город и открытой террасой. Внутри можно поставить живую группу, снаружи есть гриль и обогреватели.","formats":["Танцы","Ужин","Встречи"],"metro":"Ломоносовский проспект","moreMetro":"Минская","walk":10,"address":"Мосфильмовская ул., 70","area":280,"areaLine":"В параметрах 280 м², в описании отдельно указаны залы 190 м² и терраса 110 м².","cap":120,"banquet":50,"theater":null,"capacityNote":"В параметрах до 120 гостей. Сам владелец описывает фуршет на 80–100 человек. Банкетная рассадка на 50.","rate":"от 15 000 ₽/ч","rateShort":"от 15 000 ₽","rateUnit":"за час","min":"4 ч","tariffs":[["Базовая аренда","От 15 000 ₽/ч, минимум 4 часа. Нижняя граница за площадку — 60 000 ₽."],["Подготовка","Один технический час на монтаж или демонтаж предоставляют бесплатно."]],"costNote":"Для компании больше 100 человек стоит подтвердить, сколько гостей поместится внутри и будет ли доступна терраса.","extras":"DJ-комплект, персонал и кейтеринг рассчитываются отдельно.","food":"Есть бар и кухня. В карточке разрешены своя еда и алкоголь.","equipment":"Концертный звук, сценический свет, инструменты, терраса с грилем.","feature":"Площадка указывает безбарьерный доступ и бесплатную парковку.","tableNote":"Фуршет по описанию на 80–100. За 4 часа от 60 000 ₽.","photos":[2,1,6,3],"captions":["Вид с открытой террасы","Панорамные окна пентхауса","Лаунж на террасе","Музыкальная зона внутри"],"url":"https://www.loft2rent.ru/loft/224529/224551/"}]</script>
+<script id="offline-assets" type="application/json">{}</script>
+<script>(() => {
+  "use strict";
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const venues = JSON.parse($("#venues-data").textContent);
+  const offlineAssets = JSON.parse($("#offline-assets").textContent);
+  const isOffline = Object.keys(offlineAssets).length > 0;
+  const liveURL = "https://andrejk-blip.github.io/loft-guide/";
+  const resource = path => offlineAssets[path] || path;
+  const photoPath = (venue, frame) => "media/" + venue.id + "-" + (frame + 1) + ".webp";
+  const idText = id => String(id).padStart(2, "0");
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  const sourceLink = (url, label, cls = "") => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="' + escape(url) + '">' + escape(label) + '</a>';
+  const dialog = $("#viewer");
+  let selected = new Set([1]);
+  try {
+    const saved = JSON.parse(localStorage.getItem("loft-guide-comparison-v1"));
+    if (Array.isArray(saved)) selected = new Set(saved.filter(id => venues.some(v => v.id === id)));
+  } catch {}
+  let scope = "all", current = 0, frame = 0, panel = "about", returnFocus = null, activeFilter = "Все";
+  let toastTimer;
+  function notice(text) {
+    const toast = $("#toast");
+    const target = dialog.open ? $(".viewer-shell", dialog) : document.body;
+    if (toast.parentElement !== target) target.append(toast);
+    toast.textContent = text; toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+  }
+  function light(frameNumber) {
+    const hero = $("#hero-photo");
+    hero.src = resource("media/1-" + frameNumber + ".webp");
+    hero.dataset.asset = "media/1-" + frameNumber + ".webp";
+    hero.alt = venues[0].captions[frameNumber - 1];
+    all("[data-light]").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.light) === frameNumber));
+  }
+  all("[data-light]").forEach(button => button.addEventListener("click", () => light(Number(button.dataset.light))));
+  if (isOffline) {
+    all("img[data-asset]").forEach(img => { img.src = resource(img.dataset.asset); });
+    all("[data-book]").forEach(link => { link.href = resource("lofts.xlsx"); });
+    $("#save-html").hidden = true;
+  }
+  function table() {
+    const body = $("#table-body");
+    const sort = $("#sort").value;
+    const ordered = venues.slice().sort((a,b) => sort === "capacity" ? b.cap - a.cap || a.id-b.id : sort === "walk" ? a.walk - b.walk || a.id-b.id : a.id-b.id);
+    let visible = 0;
+    ordered.forEach(venue => {
+      const row = body.querySelector('[data-row="' + venue.id + '"]');
+      row.hidden = scope === "chosen" && !selected.has(venue.id);
+      if (!row.hidden) visible++;
+      body.append(row);
+    });
+    $("#empty").hidden = visible > 0;
+    all("[data-scope]").forEach(b => b.setAttribute("aria-pressed", b.dataset.scope === scope));
+  }
+  function updateSelections() {
+    all(".quantity").forEach(s => { s.textContent = selected.size; });
+    all(".checkpick").forEach(button => {
+      const id = Number(button.dataset.pick), checked = selected.has(id);
+      button.setAttribute("aria-pressed", checked);
+      button.title = (checked ? "Убрать из сравнения" : "Добавить к сравнению") + " — " + venues[id-1].name;
+      button.setAttribute("aria-label", button.title);
+      button.innerHTML = icon(checked ? "check" : "plus");
+    });
+    $("#jump-selection").hidden = selected.size === 0;
+    table();
+  }
+  all("[data-pick]").forEach(button => button.addEventListener("click", () => {
+    const id = Number(button.dataset.pick);
+    if (selected.has(id)) selected.delete(id); else selected.add(id);
+    try { localStorage.setItem("loft-guide-comparison-v1", JSON.stringify([...selected])); } catch {}
+    updateSelections();
+    notice(selected.has(id) ? "Добавлено к сравнению" : "Убрано из сравнения");
+  }));
+  all("[data-scope]").forEach(button => button.addEventListener("click", () => { scope = button.dataset.scope; table(); }));
+  $("#sort").addEventListener("change", table);
+  $("#jump-selection").addEventListener("click", () => { scope = "chosen"; table(); });
+  function filter(name) {
+    activeFilter = name;
+    let visible = 0;
+    all("[data-card]").forEach(card => {
+      const item = venues[Number(card.dataset.card) - 1];
+      card.hidden = activeFilter !== "Все" && !item.formats.includes(activeFilter);
+      if (!card.hidden) visible++;
+    });
+    all("[data-filter]").forEach(button => button.setAttribute("aria-pressed", button.dataset.filter === activeFilter));
+    $("#result-count").textContent = "Показано " + visible + " из " + venues.length;
+  }
+  all("[data-filter]").forEach(button => button.addEventListener("click", () => filter(button.dataset.filter)));
+  function showPhoto(nextFrame) {
+    const v = venues[current];
+    frame = (nextFrame + v.captions.length) % v.captions.length;
+    const img = $("#slide-photo"); img.src = resource(photoPath(v, frame)); img.alt = v.captions[frame];
+    $("#photo-count").textContent = (frame+1) + " / " + v.captions.length;
+    all("[data-frame]", dialog).forEach(button => button.setAttribute("aria-pressed", Number(button.dataset.frame) === frame));
+  }
+  function details(nextPanel) {
+    panel = nextPanel;
+    const v = venues[current];
+    all("[data-panel]").forEach(button => button.setAttribute("aria-pressed", button.dataset.panel === panel));
+    const list = rows => '<dl class="slide-detail">'+rows.filter(r=>r[1]).map(([a,b])=>'<dt>'+escape(a)+'</dt><dd>'+escape(b)+'</dd>').join("")+'</dl>';
+    let html;
+    if (panel === "about") {
+      const travel = v.metro + ", " + v.walk + " мин пешком." + (v.moreMetro ? " Рядом также " + v.moreMetro + "." : "");
+      html = '<div class="stats"><div><b>'+v.area+' м²</b><small>по карточке</small></div><div><b>до '+v.cap+'</b><small>гостей</small></div><div><b>'+v.banquet+'</b><small>банкетных мест</small></div></div>' +
+        list([["Как добраться","Москва, "+v.address+". "+travel],["Что есть в зале",v.equipment],["Вместимость",v.capacityNote],["Площадь",v.areaLine],["Особенности",v.feature]]);
+    } else {
+      html = '<div class="price-hero">'+escape(v.rate)+'</div><dl class="tariffs">'+v.tariffs.map(([a,b])=>'<dt>'+escape(a)+'</dt><dd>'+escape(b)+'</dd>').join("")+'</dl>' +
+        list([["Сборы и доплаты",v.extras],["Еда и напитки",v.food]]) + '<p class="rent-note">'+escape(v.costNote)+'</p>';
+    }
+    const mapURL = "https://yandex.ru/maps/213/moscow/?text=" + encodeURIComponent("Москва, " + v.address);
+    const links = [[v.url,"Карточка Loft2Rent"],[mapURL,"Открыть на карте"],...(v.extraSources || []).map(([label,url])=>[url,label])];
+    $("#slide-content").innerHTML = html + '<div class="sources">'+links.map(([url,label]) => sourceLink(url,label)).join("")+'</div>';
+  }
+  function showSlide(index) {
+    current = (index + venues.length) % venues.length;
+    const v = venues[current];
+    $("#slide-count").textContent = "Площадка "+idText(v.id)+" / "+idText(venues.length);
+    $("#advance").innerHTML = venues.map((_,i)=>'<i'+(i===current?' class="on"':'')+'></i>').join("");
+    const tag = v.id===1?'<span class="slide-label">Оставляем</span>':v.closed?'<span class="slide-label shut">Временно не работает</span>':"";
+    $("#slide-kicker").innerHTML = escape(v.operator)+" "+tag;
+    $("#slide-title").textContent = v.name;
+    $("#slide-intro").textContent = v.summary;
+    $("#thumbs").innerHTML = v.captions.map((caption,k)=>'<button type="button" data-frame="'+k+'" aria-label="Фото '+(k+1)+'. '+escape(caption)+'"><img alt="" src="'+resource(photoPath(v,k))+'"></button>').join("");
+    $(".venue-nav #next-venue span").textContent = current === venues.length-1 ? "К первому лофту" : "Следующий лофт";
+    $("#viewer-live").textContent = "Площадка "+v.id+". "+v.name;
+    showPhoto(0); details("about"); $("#viewer-body").scrollTop = 0;
+  }
+  function route() {
+    const hit = location.hash.match(/^#loft-([1-8])$/);
+    if (hit) {
+      if (!dialog.open) { dialog.showModal(); document.body.classList.add("showing"); $("#close-viewer").focus({preventScroll:true}); }
+      showSlide(Number(hit[1])-1);
+    } else if (dialog.open) {
+      dialog.close(); document.body.classList.remove("showing");
+      $("#toast").hidden = true;
+      if(returnFocus && returnFocus.isConnected) returnFocus.focus({preventScroll:true});
+      returnFocus = null;
+    }
+  }
+  document.addEventListener("click", ev => {
+    const link = ev.target.closest("a[data-open]");
+    if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault(); returnFocus = link;
+    history.pushState({loftGuideModal:true},"","#loft-"+link.dataset.open); route();
+  });
+  function closeSlide() {
+    if (history.state && history.state.loftGuideModal) history.back();
+    else { history.replaceState(null,"","#catalog"); route(); $("#catalog").scrollIntoView(); }
+  }
+  function moveSlide(delta) {
+    const i = (current + delta + venues.length) % venues.length;
+    history.replaceState(history.state,"","#loft-"+venues[i].id); showSlide(i);
+  }
+  $("#close-viewer").addEventListener("click", closeSlide);
+  dialog.addEventListener("cancel", e => { e.preventDefault(); closeSlide(); });
+  dialog.addEventListener("click", e => { if(e.target === dialog) closeSlide(); });
+  $("#prev-venue").addEventListener("click", () => moveSlide(-1));
+  $("#next-venue").addEventListener("click", () => moveSlide(1));
+  $("#prev-photo").addEventListener("click", () => showPhoto(frame-1));
+  $("#next-photo").addEventListener("click", () => showPhoto(frame+1));
+  $("#thumbs").addEventListener("click", ev => { const b=ev.target.closest("[data-frame]"); if(b) showPhoto(Number(b.dataset.frame)); });
+  all("[data-panel]").forEach(b => b.addEventListener("click", () => details(b.dataset.panel)));
+  dialog.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.matches("input,textarea,select") || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    const d = e.key === "ArrowRight" ? 1 : -1;
+    if (e.target.closest(".visual-panel")) showPhoto(frame+d); else moveSlide(d);
+  });
+  let origin = null;
+  const photo = $(".slide-photo");
+  photo.addEventListener("pointerdown", e => { if(e.pointerType==="touch" && !e.target.closest("button")) origin=[e.clientX,e.clientY]; });
+  photo.addEventListener("pointercancel", () => { origin=null; });
+  photo.addEventListener("pointerup", e => { if(!origin) return; const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) showPhoto(frame+(dx<0?1:-1)); });
+  $("#share").addEventListener("click", async () => {
+    const url = liveURL+"#loft-"+venues[current].id;
+    try { await navigator.clipboard.writeText(url); notice("Ссылка скопирована"); }
+    catch { const t=document.createElement("input");t.className="share-fallback";t.value=url;t.readOnly=true;t.setAttribute("aria-label","Ссылка на лофт");$("#slide-content").prepend(t);t.focus();t.select();notice("Скопируйте выделенную ссылку"); }
+  });
+  window.addEventListener("popstate",route);window.addEventListener("hashchange",route);
+  const blobURL = blob => new Promise((resolve,reject) => {const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});
+  $("#save-html").addEventListener("click",async ev => {
+    const button=ev.currentTarget, initial=button.innerHTML;button.disabled=true;button.textContent="Готовится файл…";
+    try {
+      const url = new URL(location.href);url.hash="";url.search="";
+      const page = await fetch(url);
+      if (!page.ok) throw Error("HTML");
+      const doc = new DOMParser().parseFromString(await page.text(),"text/html");
+      const css = doc.querySelector("style");
+      const fontFiles = [...new Set([...css.textContent.matchAll(/url\(['"]?(media\/[^)'"]+\.woff2)['"]?\)/g)].map(m=>m[1]))];
+      const imageFiles = venues.flatMap(v=>v.captions.map((_,i)=>photoPath(v,i)));
+      const assets = {};
+      await Promise.all([...imageFiles,...fontFiles,"lofts.xlsx"].map(async path=>{
+        const res=await fetch(new URL(path,url));if(!res.ok) throw Error(path);
+        assets[path]=await blobURL(await res.blob());
+      }));
+      for (const path of fontFiles) {css.textContent=css.textContent.replaceAll(path,assets[path]);delete assets[path];}
+      doc.querySelectorAll("img[data-asset]").forEach(img=>img.removeAttribute("src"));
+      doc.querySelectorAll("[data-book]").forEach(a=>a.removeAttribute("href"));
+      doc.querySelector("#offline-assets").textContent=JSON.stringify(assets);
+      const link=document.createElement("a");
+      const downloadURL=URL.createObjectURL(new Blob(["<!doctype html>\n",doc.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));
+      link.href=downloadURL;link.download="Лофты_Москвы.html";document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(downloadURL),30000);notice("HTML для просмотра без интернета готов");
+    } catch {notice("Не удалось скачать файл. Попробуйте ещё раз.");}
+    finally {button.disabled=false;button.innerHTML=initial;}
+  });
+  updateSelections(); route();
+})();
+</script>
+</body>
+</html>
