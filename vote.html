@@ -200,6 +200,51 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
 }
 .ballot.vote-pending .ballot-heart{background:#e5d5fd;border:2px dashed #5e3a8b}
 </style>
+<style>
+.poll .ballots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.poll .ballot-sub{line-height:1.35;flex:1}
+.ballot-sub b{display:block;color:#40374f;font-weight:600;margin-bottom:3px}
+.ballot-name{overflow-wrap:anywhere}
+.ballot:target{outline:3px solid #ffc981;outline-offset:3px}
+.ballot{scroll-margin:88px}
+.poll .poll-foot{margin:0 0 16px}
+.poll .board-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:#edebff;font-weight:600;text-underline-offset:4px}
+.suggestions{background-color:#f7f5eb;background-image:radial-gradient(#9d998e45 .9px,transparent 1px);background-size:15px 15px;color:#201d24;padding:clamp(38px,5vw,76px) 0}
+.board-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.board-heading h2{margin:0;font:700 clamp(38px,5vw,68px)/.98 var(--sans);letter-spacing:-.055em;max-width:660px}
+.board-heading p{margin:0;max-width:400px;line-height:1.45;font-size:16px}
+.board-layout{display:grid;grid-template-columns:minmax(245px,330px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.note-editor,.sticker{border:1px solid #2e2932;box-shadow:4px 5px 0 #292330;position:relative}
+.note-editor{background:#ffdf76;padding:23px clamp(16px,2.1vw,27px);border-radius:3px}
+.note-editor:before{content:"";position:absolute;top:-8px;left:46%;width:43px;height:13px;border:1px solid #230d3f25;transform:rotate(-5deg);background:#b4a1eddb;pointer-events:none}
+.suggestions h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.045em}
+.note-editor label{display:block;font-size:13px;font-weight:650;margin:15px 0 5px}
+.note-editor input,.note-editor textarea,.note-editor select{display:block;width:100%;min-width:0;max-width:100%;border:1px solid #685835;border-radius:4px;background:#fff9e6;color:#211d21;font:400 16px/1.35 var(--sans);padding:9px 10px}
+.note-editor textarea{resize:vertical;min-height:80px}
+.note-editor input::placeholder,.note-editor textarea::placeholder{color:#655f55}
+.note-submit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#25212d;color:#fff;border:1px solid #211d28;border-radius:5px;font-weight:600;padding:11px 8px;margin-top:20px;min-height:44px}
+.note-submit:hover{background:#463658}.note-submit:disabled{opacity:.68}
+.note-status{margin:12px 0 0;font-size:14px;line-height:1.4}.note-status:empty{display:none}
+.wall{min-width:0}.wall-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #a9a59b;padding:0 0 8px;margin-bottom:18px}
+.wall-refresh,.sticker-remove{color:#393041;font:500 14px var(--sans);border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:4px}
+.wall-message{font-size:15px;line-height:1.5;margin:0 0 12px;color:#514b58}
+.stickers{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:18px}
+.sticker{display:flex;flex-direction:column;gap:11px;min-width:0;min-height:145px;background:var(--note,#e3d9ff);padding:16px 18px 12px;border-radius:2px;box-shadow:3px 4px 0 #292330}
+.sticker p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.4;margin:0}
+.sticker footer{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:space-between;align-items:center;margin-top:auto;padding:8px 0 0;border:0;border-top:1px solid #211d2833;background:transparent;color:inherit;font-size:13px}
+.sticker-author{font-weight:650;overflow-wrap:anywhere}.sticker time{font:500 11px var(--mono);color:#51465c}
+.sticker-venue{align-self:flex-start;text-decoration:underline;text-underline-offset:3px;color:#393041;font-size:13px;font-weight:600}
+.sticker-remove{align-self:flex-start;font-size:12px;min-height:32px;margin:-5px 0 -5px}
+.suggestions :focus-visible,.ballot:focus-visible{outline:3px solid #7054ab;outline-offset:3px}
+#note-more{margin-top:12px}
+#toast a{color:var(--lime);font-weight:600;margin-left:9px;text-underline-offset:3px}
+.catalog-compare-shortcut{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:600;text-underline-offset:3px}
+.selection-names{font-size:14px;margin:6px 0 14px;line-height:1.4}.slide-ballot{display:inline-block;margin:4px 0 12px;text-underline-offset:3px;font-weight:600}
+@media(min-width:651px) and (max-width:1000px){.poll .ballots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.board-heading{display:block}.board-heading p{margin-top:12px}.board-layout{grid-template-columns:1fr;gap:30px}.board-heading{margin-bottom:24px}.wall{width:100%}}
+@media(max-width:650px){.poll .ballots{grid-template-columns:minmax(0,1fr)}.poll .ballot{padding:12px 14px}.poll .ballot-sub{margin:2px 0 6px}.poll .ballot-sub b{display:inline}.poll .ballot-sub b:after{content:" · "}.ballot{scroll-margin:14px}}
+@media print{.suggestions,.catalog-compare-shortcut,.slide-ballot{display:none}}
+</style>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.9 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.3a5.5 5.5 0 0 0 0-7.8z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8c0-1 1-1.6 1.8-1.1l13.1 8.1a1.4 1.4 0 0 1 0 2.4L7.8 21.3c-.8.5-1.8-.1-1.8-1.1z"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 9v11"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2.6-2.6L14 4.7a4 4 0 0 1 5.6 5.6l-3.1 3.1a4 4 0 0 1-5.6 0m2.2-2.8a4 4 0 0 0-5.6 0l-3.1 3.1a4 4 0 0 0 5.6 5.6l1.5-1.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.2 9.5c0 5-7.2 11.4-7.2 11.4S4.8 14.5 4.8 9.5a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol></svg>
@@ -207,7 +252,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
 <header class="mast" id="start">
   <div class="wrap mast-inner">
     <a class="brand" href="#start" aria-label="Где собираемся? На главную"><span class="logomark" aria-hidden="true"><i></i><i></i></span><span>Где собираемся?</span></a>
-    <nav aria-label="Разделы гида"><a href="#finalists">Финалисты</a><a href="#vote">Голосование</a><a href="#compare">Сравнение</a><a href="#bar">Кальян и алкоголь</a></nav>
+    <nav aria-label="Разделы гида"><a href="#finalists">Финалисты</a><a href="#vote">Голосование</a><a href="#suggestions">Стикеры</a><a href="#compare">Сравнение</a><a href="#bar">Кальян и алкоголь</a></nav>
     <a class="mini-play" href="#loft-1" data-open="1"><svg class="icon"><use href="#i-play"/></svg> Режим показа</a>
   </div>
 </header>
@@ -217,7 +262,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
     <div class="hero-copy">
       <div class="issue mono"><span class="live-line"></span> Лофты Москвы <span aria-hidden="true">/</span> 25.12.26</div>
       <h1 id="main-title" class="party-title" aria-label="Корпоратив ЦСИИ"><span>Корпоратив</span><img class="csii-art" width="1104" height="368" src="media/csii-graffiti.webp" data-asset="media/csii-graffiti.webp" alt="ЦСИИ" fetchpriority="high"></h1>
-      <p>Выбираем, где встретиться 25 декабря. Нас 20 человек, в финале «Проспект», «Панорамный» и Pomelo. Сбор в 19:00, финиш в 01:00.</p>
+      <p>Выбираем, где встретиться 25 декабря. Нас 20 человек. В шорт-листе «Проспект», «Панорамный» и Pomelo. Голосовать можно за любой из восьми лофтов. Сбор в 19:00, финиш в 01:00.</p>
       <div class="hero-actions"><a class="btn lime" href="#finalists"><svg class="icon"><use href="#i-table"/></svg> Сравнить финалистов</a><a class="btn ghost" href="#vote"><svg class="icon"><use href="#i-heart"/></svg> Голосовать</a></div>
       <div class="soundtrack" id="music" role="group" aria-label="Музыкальный плеер">
         <button type="button" class="sound-play" data-music-toggle aria-label="Включить музыку" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -274,17 +319,75 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
 <section class="poll" id="vote" aria-labelledby="poll-title">
   <div class="wrap">
     <div class="poll-top"><div><div class="event-kicker mono">Выбор компании <span>25 декабря</span></div><h2 id="poll-title">Где собираемся?</h2></div><button type="button" class="btn poll-share" id="poll-share"><svg class="icon"><use href="#i-link"/></svg> Ссылка для коллег</button></div>
-    <p class="poll-intro" id="poll-intro">Один голос с браузера. Нажми на сердечко у своего варианта. Выбор можно поменять.</p>
-    <div class="ballots" role="group" aria-label="Голосование за лофт"><button type="button" class="ballot" data-vote="1" aria-pressed="false" aria-label="Голос за Проспект"><span class="ballot-main"><span class="ballot-name">Проспект</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span><span class="ballot-sub">Пакет на дату уточняется</span><span class="ballot-line" aria-hidden="true"><i></i></span><span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
-<button type="button" class="ballot" data-vote="6" aria-pressed="false" aria-label="Голос за Панорамный"><span class="ballot-main"><span class="ballot-name">Панорамный</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span><span class="ballot-sub">68 000 ₽ с уборкой</span><span class="ballot-line" aria-hidden="true"><i></i></span><span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
-<button type="button" class="ballot" data-vote="4" aria-pressed="false" aria-label="Голос за Pomelo"><span class="ballot-main"><span class="ballot-name">Pomelo</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span><span class="ballot-sub">Занято до 00:00</span><span class="ballot-line" aria-hidden="true"><i></i></span><span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button></div>
+    <p class="poll-intro" id="poll-intro">Нажми на сердечко у одного из восьми лофтов. Один голос с браузера. Чтобы поменять выбор, нажми на другой вариант.</p>
     <div class="poll-foot"><p id="poll-status" role="status" aria-live="polite">Загружаем общие результаты…</p><button class="poll-refresh" type="button" id="poll-refresh">Обновить результаты</button></div>
+    <div class="ballots" role="group" aria-label="Голосование за лофт">
+<button type="button" class="ballot" data-vote="1" id="vote-1" aria-pressed="false" aria-label="Голос за Проспект">
+  <span class="ballot-main"><span class="ballot-name">Проспект</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Алексеевская</b> Бильярд и караоке. Пакет на дату уточняется.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="6" id="vote-6" aria-pressed="false" aria-label="Голос за Панорамный">
+  <span class="ballot-main"><span class="ballot-name">Панорамный</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Бауманская</b> Зал с большими окнами и караоке. 68 000 ₽ с уборкой.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="8" id="vote-8" aria-pressed="false" aria-label="Голос за 38 этаж">
+  <span class="ballot-main"><span class="ballot-name">38 этаж</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Ломоносовский проспект</b> Панорамная терраса с обогревателями и грилем.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="4" id="vote-4" aria-pressed="false" aria-label="Голос за Pomelo">
+  <span class="ballot-main"><span class="ballot-name">Pomelo</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Павелецкая</b> Пять окон и отдельная комната. Занято до 00:00.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="2" id="vote-2" aria-pressed="false" aria-label="Голос за Лаборатория">
+  <span class="ballot-main"><span class="ballot-name">Лаборатория</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Курская</b> Неон, бар и бассейн с шариками.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="3" id="vote-3" aria-pressed="false" aria-label="Голос за Белый лофт">
+  <span class="ballot-main"><span class="ballot-name">Белый лофт</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Верхние Котлы</b> Светлый зал с экраном и верандой.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="5" id="vote-5" aria-pressed="false" aria-label="Голос за Фанерка">
+  <span class="ballot-main"><span class="ballot-name">Фанерка</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Бауманская</b> Два уровня, высокие окна и барная стойка.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+<button type="button" class="ballot" data-vote="7" id="vote-7" aria-pressed="false" aria-label="Голос за AIR FLEX">
+  <span class="ballot-main"><span class="ballot-name">AIR FLEX</span><span class="ballot-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></span>
+  <span class="ballot-sub"><b>Красносельская</b> Индустриальный зал. Временно закрыт.</span><span class="ballot-line" aria-hidden="true"><i></i></span>
+  <span class="ballot-numbers"><span class="ballot-count">—</span><span class="ballot-tag" hidden>Твой голос</span></span></button>
+</div>
+    <a class="board-jump" href="#suggestions">Оставить предложение на стикере ↓</a>
     <p id="poll-offline" hidden><a class="btn lime" href="https://andrejk-blip.github.io/loft-guide/#vote">Открыть общее голосование</a></p>
+  </div>
+</section>
+<section id="suggestions" class="suggestions" aria-labelledby="board-title">
+  <div class="wrap">
+    <div class="board-heading"><h2 id="board-title">Предложения коллег</h2>
+      <p>Знаешь ещё один лофт или есть идея для вечера? Оставь стикер с подписью. Его увидят все, у кого есть ссылка.</p></div>
+    <p id="board-offline" hidden><a class="btn lime" href="https://swift-eagle-gwuyacw2.layero.app/vote.html#suggestions">Открыть общую доску</a></p>
+    <div class="board-layout" id="board-online">
+      <form class="note-editor" id="note-form">
+        <h3>Твой стикер</h3>
+        <label for="note-body">Предложение</label>
+        <textarea id="note-body" rows="3" maxlength="500" required placeholder="Какое место или идею предложишь?"></textarea>
+        <label for="note-author">Подпись</label>
+        <input id="note-author" type="text" maxlength="48" required placeholder="Имя или ник" autocomplete="nickname">
+        <label for="note-venue">К какому лофту относится?</label>
+        <select id="note-venue"><option value="">Общая идея или новый лофт</option><option value="1">Проспект</option><option value="2">Лаборатория</option><option value="3">Белый лофт</option><option value="4">Pomelo</option><option value="5">Фанерка</option><option value="6">Панорамный</option><option value="7">AIR FLEX</option><option value="8">38 этаж</option></select>
+        <button class="note-submit" id="note-submit" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Приклеить стикер</button>
+        <p id="note-status" class="note-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="wall">
+        <div class="wall-head"><h3>На доске</h3><button type="button" class="wall-refresh" id="note-refresh">Обновить</button></div>
+        <p class="wall-message" id="board-message" role="status">Загружаем стикеры…</p>
+        <ul class="stickers" id="note-list" aria-label="Стикеры коллег"></ul>
+        <button type="button" class="wall-refresh" id="note-more" hidden>Показать ещё</button>
+      </div>
+    </div>
   </div>
 </section>
 <section class="catalog" id="catalog" aria-labelledby="catalog-title">
   <div class="wrap">
-    <div class="section-head"><div class="section-title"><h2 id="catalog-title">Все площадки</h2><span class="count mono">08</span></div><span class="view-mode mono"><svg class="icon"><use href="#i-grid"/></svg> По списку</span></div>
+    <div class="section-head"><div class="section-title"><h2 id="catalog-title">Все площадки</h2><span class="count mono">08</span></div><a class="catalog-compare-shortcut" data-selected-view href="#compare">Отмеченные лофты (<span class="quantity">3</span>) →</a></div>
     <div class="filter-row">
       <div class="filters" role="group" aria-label="Формат мероприятия"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Игры" aria-pressed="false">Игры</button><button type="button" class="filter" data-filter="Танцы" aria-pressed="false">Танцы</button><button type="button" class="filter" data-filter="Ужин" aria-pressed="false">Ужин</button><button type="button" class="filter" data-filter="Встречи" aria-pressed="false">Встречи</button></div>
       <div id="result-count" class="result-count" aria-live="polite">Показано 8 из 8</div>
@@ -377,7 +480,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   <div class="card-bottom"><div class="card-rate"><b>от 15 000 ₽</b><small>за час</small></div>
    <button type="button" class="checkpick" data-pick="8" aria-pressed="false" aria-label="Сравнить 38 этаж"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
 </article></div>
-    <div class="catalog-foot"><a class="plain-link" href="#compare" id="jump-selection"><svg class="icon"><use href="#i-table"/></svg> Сравнить отмеченные <span class="quantity">3</span></a></div>
+    <div class="catalog-foot"><a class="plain-link" data-selected-view href="#compare" id="jump-selection"><svg class="icon"><use href="#i-table"/></svg> Сравнить отмеченные <span class="quantity">3</span></a></div>
   </div>
 </section>
 <section class="comparison" id="compare" aria-labelledby="compare-title">
@@ -389,6 +492,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
     <p class="comparison-intro" data-compare-content="rules">«Уточнить» означает, что площадка не опубликовала однозначного условия. У каждого лофта можно открыть источники.</p>
     <div class="compare-controls"><div class="seg" role="group" aria-label="Строки сравнения"><button type="button" data-scope="all" aria-pressed="true">Все восемь</button><button type="button" data-scope="chosen" aria-pressed="false">Отмеченные <span class="quantity">3</span></button></div><label class="sort">Порядок <select id="sort"><option value="order">По списку</option><option value="capacity">По вместимости</option><option value="walk">Ближе к метро</option></select></label></div>
     <p class="scroll-hint" data-compare-content="rent">Таблицу можно листать по горизонтали.</p>
+    <p id="selection-names" class="selection-names" hidden></p>
     <div data-compare-content="rent" class="table-scroll" tabindex="0" role="region" aria-label="Сравнительная таблица восьми площадок"><table><caption class="sr">Площадки, вместимость, рассадка, цены, минимальная аренда и условия</caption><thead><tr><th scope="col">Лофт</th><th scope="col">От метро</th><th scope="col" class="n">Гостей<br>до</th><th scope="col" class="n">Банкет,<br>мест</th><th scope="col">Аренда</th><th scope="col">Минимум</th><th scope="col">Что учесть</th></tr></thead><tbody id="table-body"><tr data-row="1" class="pinned">
   <th scope="row"><span class="table-title"><span class="row-id">01</span><a href="#loft-1" data-open="1">Проспект</a></span><span class="row-status">Оставляем</span><a class="comp-source" href="https://www.loft2rent.ru/loft/83754/84266/" target="_blank" rel="noopener noreferrer">Loft2Rent</a></th>
   <td>Алексеевская<span class="table-sub">5 мин пешком</span></td><td class="n">100</td><td class="n">100</td>
@@ -440,7 +544,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
     <div class="viewer-top"><div class="slide-count mono" id="slide-count"></div><div class="advance" aria-hidden="true" id="advance"></div><button type="button" class="viewer-music" data-music-toggle aria-label="Включить музыку" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Музыка</span></button><button id="close-viewer" class="icon-button" aria-label="Закрыть показ"><svg class="icon"><use href="#i-x"/></svg></button></div>
     <div class="viewer-body" id="viewer-body">
       <div class="visual-panel"><div class="slide-photo"><img id="slide-photo" alt=""><div class="photo-nav"><button id="prev-photo" type="button" aria-label="Предыдущее фото"><svg class="icon"><use href="#i-left"/></svg></button><span id="photo-count" class="mono"></span><button id="next-photo" type="button" aria-label="Следующее фото"><svg class="icon"><use href="#i-right"/></svg></button></div></div><div class="thumb-line"><div id="thumbs" class="thumbs"></div><span class="photo-credit">Фото с Loft2Rent</span></div></div>
-      <article class="slide-info"><div id="slide-kicker" class="slide-kicker"></div><h2 id="slide-title"></h2><p id="slide-intro"></p><div id="slide-tabs" class="slide-tabs" role="group" aria-label="Данные площадки"><button type="button" data-panel="about" aria-pressed="true">О лофте</button><button type="button" data-panel="rent" aria-pressed="false">Цены и условия</button><button type="button" data-panel="rules" aria-pressed="false">Кальян и алкоголь</button></div><div id="slide-content"></div></article>
+      <article class="slide-info"><div id="slide-kicker" class="slide-kicker"></div><h2 id="slide-title"></h2><p id="slide-intro"></p><a class="slide-ballot" id="slide-ballot" href="#vote">Перейти к голосованию →</a><div id="slide-tabs" class="slide-tabs" role="group" aria-label="Данные площадки"><button type="button" data-panel="about" aria-pressed="true">О лофте</button><button type="button" data-panel="rent" aria-pressed="false">Цены и условия</button><button type="button" data-panel="rules" aria-pressed="false">Кальян и алкоголь</button></div><div id="slide-content"></div></article>
     </div>
     <div class="viewer-foot"><button id="share" type="button" class="share"><svg class="icon"><use href="#i-link"/></svg> Ссылка на лофт</button><div class="venue-nav"><button id="prev-venue" aria-label="Предыдущий лофт"><svg class="icon"><use href="#i-left"/></svg></button><button id="next-venue"><span>Следующий лофт</span><svg class="icon"><use href="#i-right"/></svg></button></div></div>
     <span class="sr" id="viewer-live" aria-live="polite"></span>
@@ -483,13 +587,19 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   } catch {}
   let scope = "all", current = 0, frame = 0, panel = "about", returnFocus = null, activeFilter = "Все";
   let toastTimer;
-  function notice(text) {
+  function notice(text, compareLink = false) {
     const toast = $("#toast");
     const target = dialog.open ? $(".viewer-shell", dialog) : document.body;
     if (toast.parentElement !== target) target.append(toast);
-    toast.textContent = text; toast.hidden = false;
+    toast.textContent = text;
+    if (compareLink) {
+      const link = document.createElement("a");
+      link.href = "#compare"; link.dataset.selectedView = ""; link.textContent = "Открыть сравнение";
+      toast.append(link);
+    }
+    toast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, compareLink ? 6500 : 2500);
   }
   function light(frameNumber) {
     const hero = $("#hero-photo");
@@ -520,6 +630,9 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
         body.append(row);
       }
     });
+    const selectionNames = $("#selection-names");
+    selectionNames.hidden = scope !== "chosen" || selected.size === 0;
+    selectionNames.textContent = "В сравнении: " + venues.filter(v => selected.has(v.id)).map(v => v.name).join(", ");
     $("#empty").hidden = visible > 0;
     all("[data-scope]").forEach(b => b.setAttribute("aria-pressed", b.dataset.scope === scope));
   }
@@ -539,7 +652,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
       button.setAttribute("aria-label", button.title);
       button.innerHTML = icon(checked ? "check" : "plus");
     });
-    $("#jump-selection").hidden = selected.size === 0;
+    all("a[data-selected-view]").filter(a=>!a.closest("#toast")).forEach(a=>a.hidden=selected.size===0);
     table();
   }
   all("[data-pick]").forEach(button => button.addEventListener("click", () => {
@@ -547,11 +660,14 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
     if (selected.has(id)) selected.delete(id); else selected.add(id);
     try { localStorage.setItem("loft-guide-comparison-dec25-v2", JSON.stringify([...selected])); } catch {}
     updateSelections();
-    notice(selected.has(id) ? "Добавлено к сравнению" : "Убрано из сравнения");
+    notice(venues[id-1].name + (selected.has(id) ? " в сравнении." : " убран из сравнения."), selected.size > 0);
   }));
   all("[data-scope]").forEach(button => button.addEventListener("click", () => { scope = button.dataset.scope; table(); }));
   $("#sort").addEventListener("change", table);
-  $("#jump-selection").addEventListener("click", () => { scope = "chosen"; table(); });
+  document.addEventListener("click", event => {
+    if (!event.target.closest("a[data-selected-view]")) return;
+    scope = "chosen"; table(); comparisonMode("rent"); $("#toast").hidden = true;
+  });
   function filter(name) {
     activeFilter = name;
     let visible = 0;
@@ -602,6 +718,9 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
     $("#slide-kicker").innerHTML = escape(v.operator)+" "+tag;
     $("#slide-title").textContent = v.name;
     $("#slide-intro").textContent = v.summary;
+    const ballotLink = $("#slide-ballot");
+    ballotLink.href = isOffline ? liveURL + "vote.html#vote-" + v.id : "#vote-" + v.id;
+    ballotLink.textContent = "К голосованию за «" + v.name + "» →";
     $("#thumbs").innerHTML = v.captions.map((caption,k)=>'<button type="button" data-frame="'+k+'" aria-label="Фото '+(k+1)+'. '+escape(caption)+'"><img alt="" src="'+resource(photoPath(v,k))+'"></button>').join("");
     $(".venue-nav #next-venue span").textContent = current === venues.length-1 ? "К первому лофту" : "Следующий лофт";
     $("#viewer-live").textContent = "Площадка "+v.id+". "+v.name;
@@ -622,6 +741,14 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
       returnFocus = null;
     }
   }
+  $("#slide-ballot").addEventListener("click", event => {
+    if (isOffline || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const id = "vote-" + venues[current].id;
+    history.replaceState(null,"","#"+id); route();
+    const button = document.getElementById(id);
+    button.focus({preventScroll:true}); button.scrollIntoView({block:"center"});
+  });
   document.addEventListener("click", ev => {
     const link = ev.target.closest("a[data-open]");
     if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
@@ -704,6 +831,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   "use strict";
   const poll = document.querySelector("#vote");
   const ballots = Array.from(poll.querySelectorAll("[data-vote]"));
+  const choices = ballots.map(button => Number(button.dataset.vote));
   const status = document.querySelector("#poll-status");
   const refresh = document.querySelector("#poll-refresh");
   const link = location.protocol === "file:" ? "https://andrejk-blip.github.io/loft-guide/vote.html#vote" : new URL("vote.html#vote",location.href).href;
@@ -754,7 +882,7 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   let queued, mine = null, writing = false, reading = null, bestEndpoint = 0;
   try {
     const saved = JSON.parse(remembered(queueKey));
-    if (token && saved?.token === token && [null,1,4,6].includes(saved.venue)) queued=saved.venue;
+    if (token && saved?.token === token && [null,...choices].includes(saved.venue)) queued=saved.venue;
   } catch {}
   const numberOfVotes = n => {
     const mod = n % 10, last = n % 100;
@@ -818,8 +946,8 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
         const response = await fetch(destinations[i],options);
         if (!response.ok) throw Error();
         const data = await response.json();
-        if (![1,4,6].every(id=>Number.isSafeInteger(data.counts?.[id]) && data.counts[id]>=0) ||
-            ![null,1,4,6].includes(data.mine) || (writable && data.mine!==choice)) throw Error();
+        if (!choices.every(id=>Number.isSafeInteger(data.counts?.[id]) && data.counts[id]>=0) ||
+            ![null,...choices].includes(data.mine) || (writable && data.mine!==choice)) throw Error();
         bestEndpoint=i; return data;
       } catch {
         if (parentSignal?.aborted) throw new DOMException("Прервано","AbortError");
@@ -880,6 +1008,138 @@ dialog{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh;bord
   paintPending();
   if (queued!==undefined) {refresh.textContent="Повторить отправку";void submitQueued();}
   else void refreshState();
+})();
+
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  if (location.protocol === "file:" || get("offline-assets").textContent.trim().length > 2) {
+    get("board-online").hidden = true; get("board-offline").hidden = false; return;
+  }
+  const names = new Map(JSON.parse(get("venues-data").textContent).map(v => [v.id,v.name]));
+  const form = get("note-form"), author = get("note-author"), body = get("note-body"), venue = get("note-venue");
+  const submit = get("note-submit"), status = get("note-status"), message = get("board-message");
+  const list = get("note-list"), more = get("note-more");
+  const local = new Map();
+  function read(key) {
+    try { return localStorage.getItem("csii-board-"+key) || local.get(key); } catch { return local.get(key); }
+  }
+  function save(key,value) {
+    local.set(key,value);
+    try { if (value) localStorage.setItem("csii-board-"+key,value); else localStorage.removeItem("csii-board-"+key); } catch {}
+  }
+  function parse(key, fallback) { try { return JSON.parse(read(key)) ?? fallback; } catch { return fallback; } }
+  function random(bytes) { return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), n => n.toString(16).padStart(2,"0")).join(""); }
+  const endpoints = ["https://ecnyesvlqukmbjuivucq.supabase.co/functions/v1/csii-loft-vote-dec25?resource=suggestions", "https://ecnyesvlqukmbjuivucq.functions.supabase.co/csii-loft-vote-dec25?resource=suggestions", "https://moscow-loft-vote-dec25.carlafloriano1958.chatgpt.site/api/suggestions"];
+  let preferred = 0, pending = parse("pending",null);
+  let owner = read("owner");
+  if (!/^[a-f0-9]{48}$/.test(owner || "")) { owner=random(24);save("owner",owner); }
+  let own = new Set(parse("own",[]));
+  const draft = parse("draft",{});
+  author.value = draft.author || read("name") || ""; body.value = draft.body || ""; venue.value = draft.venue || "";
+  const fields = () => ({author:author.value,body:body.value,venue:venue.value});
+  form.addEventListener("input",() => save("draft",JSON.stringify(fields())));
+  async function request(payload, before) {
+    const order = [preferred,...endpoints.map((_,i)=>i).filter(i=>i!==preferred)];
+    for (const i of order) {
+      const url = new URL(endpoints[i],location.href);
+      if (before) url.searchParams.set("before",String(before));
+      const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(),16000);
+      try {
+        const opts = {method:payload?"POST":"GET",cache:"no-store",credentials:"omit",signal:ctrl.signal};
+        if (payload) {
+          opts.headers = {"Content-Type":url.hostname.includes(".supabase.co")?"text/plain;charset=UTF-8":"application/json"};
+          opts.body = JSON.stringify(payload);
+        }
+        const res = await fetch(url,opts);
+        if (!res.ok) throw Error();
+        const data = await res.json();
+        if (payload?.action === "add" ? data.note?.id !== payload.id :
+            payload?.action === "remove" ? data.removed !== payload.id : !Array.isArray(data.notes)) throw Error();
+        preferred = i;
+        return data;
+      } catch {} finally { clearTimeout(timer); }
+    }
+    throw Error("Нет подтверждения сервера");
+  }
+  const colors = ["#e3d9ff","#d5eda4","#ffd4bc","#d0e7f7","#ffe49a"];
+  const date = new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"});
+  let notes=[], next=null, busy=false, loading=false, expanded=false, revision=0, rendered=null;
+  function element(tag,cls,txt) {
+    const node=document.createElement(tag); if (cls) node.className=cls; if (txt) node.textContent=txt; return node;
+  }
+  function draw() {
+    const signature=JSON.stringify([notes,Array.from(own)]);
+    if (signature!==rendered) {
+      const cards = notes.map(note => {
+        const card=element("li","sticker"); card.style.setProperty("--note",colors[(note.seq-1)%colors.length]);
+        card.dataset.note=note.id;
+        if (names.has(note.venue)) {
+          const link=element("a","sticker-venue",names.get(note.venue)); link.href="#loft-"+note.venue;link.dataset.open=String(note.venue);card.append(link);
+        }
+        const content=element("p","",note.body), foot=element("footer"), signed=element("span","sticker-author",note.author);
+        const when=element("time","",date.format(note.createdAt));when.dateTime=new Date(note.createdAt).toISOString();
+        foot.append(signed,when);card.append(content,foot);
+        if (own.has(note.id)) {
+          const remove=element("button","sticker-remove","Снять свой стикер");remove.type="button";remove.dataset.remove=note.id;card.append(remove);
+        }
+        return card;
+      });
+      list.replaceChildren(...cards);rendered=signature;
+    }
+    more.hidden=!next;
+    message.hidden=notes.length>0;
+    message.textContent=notes.length?"":"Пока пусто. Первый стикер может быть твоим.";
+  }
+  async function load(append=false) {
+    if (loading || busy || (append && !next)) return;
+    loading=true;const start=revision;
+    try {
+      const data=await request(null,append?next:null);
+      if (start!==revision) return;
+      notes=append?notes.concat(data.notes.filter(n=>!notes.some(old=>old.id===n.id))):data.notes;
+      next=data.next;expanded=append;draw();
+    } catch {
+      if (start===revision) {message.hidden=false;message.textContent="Не удалось обновить доску. Нажми «Обновить», чтобы попробовать ещё раз.";}
+    } finally { loading=false; }
+  }
+  form.addEventListener("submit",async e => {
+    e.preventDefault();if (busy) return;
+    const values={author:author.value.trim(),body:body.value.trim(),venue:venue.value?Number(venue.value):null};
+    if (!values.body || !values.author) {
+      status.textContent="Заполни предложение и подпись."; (values.body?author:body).focus();return;
+    }
+    if (!pending || JSON.stringify(pending.values)!==JSON.stringify(values)) {
+      pending={id:random(16),values};save("pending",JSON.stringify(pending));
+    }
+    busy=true;revision++;submit.disabled=true;
+    for (const field of [author,body,venue]) field.readOnly=true;
+    venue.disabled=true;status.textContent="Приклеиваем…";
+    try {
+      const {note}=await request({action:"add",id:pending.id,token:owner,...values});
+      own=new Set([...parse("own",[]),...own,note.id]);save("own",JSON.stringify(Array.from(own)));
+      notes=[note,...notes.filter(n=>n.id!==note.id)];
+      save("name",values.author);body.value="";venue.value="";author.value=values.author;
+      save("draft",null);save("pending",null);pending=null;draw();status.textContent="Стикер на доске. Его видят коллеги.";
+    } catch { status.textContent="Сервер пока не подтвердил публикацию. Текст сохранён в этом браузере. Попробуй приклеить ещё раз."; }
+    finally { busy=false;submit.disabled=false;venue.disabled=false;for(const field of [author,body]) field.readOnly=false; }
+  });
+  list.addEventListener("click",async e => {
+    const btn=e.target.closest("[data-remove]");if (!btn || busy) return;
+    const id=btn.dataset.remove;busy=true;revision++;btn.disabled=true;
+    try {
+      await request({action:"remove",id,token:owner});
+      own=new Set(parse("own",Array.from(own)));own.delete(id);save("own",JSON.stringify(Array.from(own)));
+      notes=notes.filter(n=>n.id!==id);draw();status.textContent="Твой стикер снят.";
+    } catch {status.textContent="Не удалось снять стикер. Попробуй ещё раз.";btn.disabled=false;}
+    finally {busy=false;}
+  });
+  get("note-refresh").addEventListener("click",()=>load());
+  more.addEventListener("click",()=>load(true));
+  document.addEventListener("visibilitychange",()=>{if (!document.hidden && !expanded) void load();});
+  window.addEventListener("online",()=>load());
+  setInterval(()=>{if (!document.hidden && !expanded) void load();},15000);
+  void load();
 })();
 
 (() => {
