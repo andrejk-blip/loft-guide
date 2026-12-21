@@ -291,6 +291,18 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+.hours strong{white-space:nowrap}
+.map{height:auto;min-height:0;aspect-ratio:800 / 608;background:#eeeaf4}
+.map .plan,.map .plan img{display:block;width:100%;height:100%;object-fit:cover}
+.map .maplink{inset:auto auto 12px 12px;padding:11px 16px;transform:none;font-size:14px}
+.map .credit{position:absolute;bottom:0;right:0;font:11px/1.35 Arial,sans-serif;padding:2px 6px;background:#fffd;color:#413653;border-top-left-radius:6px}
+.map .credit:hover{text-decoration:underline}
+.map a:focus-visible{outline:3px solid #6c33ec;outline-offset:-3px}
+.map .plan:hover .maplink{color:var(--lime)}
+@media(max-width:1100px){.map{aspect-ratio:1.13}.map .maplink{font-size:13px;padding:9px 12px;bottom:18px}}
+@media(min-width:721px) and (max-width:920px){.hours strong{font-size:20px}.map{aspect-ratio:1.03}}
+@media(max-width:520px){.map{aspect-ratio:1.075}.map .credit{font-size:10px}.map .maplink{left:6px;bottom:17px;font-size:12px;padding:8px 11px}.map .maplink .icon{width:14px;height:14px}}
+
 </style>
 </head>
 <body>
@@ -345,13 +357,13 @@ html:has(dialog[open]){overflow:hidden}
  <div class="directions">
   <h2 id="where-title">Как добраться<span class="accent">?</span></h2>
   <div class="addressrow"><a href="https://yandex.ru/maps/org/prospect/46140611362/?ll=37.636016%2C55.812378&amp;z=18" target="_blank" rel="noopener">Москва, проспект Мира,<br>101, стр. 2</a><button class="copy circle" aria-label="Скопировать адрес" title="Скопировать адрес"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg></button></div>
-  <p>PROSPECT на первом этаже. От метро «Алексеевская» до входа около 730&nbsp;м.</p>
+  <p>От метро «Алексеевская» перейдите проспект Мира по подземному переходу. Дальше идите вдоль проспекта в сторону ВДНХ, пройдите улицу Бочкова и сверните налево за домом 101. PROSPECT на первом этаже.</p>
   <div class="mapbuttons"><a class="btn lime" href="https://yandex.ru/maps/213/moscow/?rtext=~55.812378%2C37.636016" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#route"/></svg>Построить маршрут</a>
    <a class="link" href="https://yandex.ru/maps/213/moscow/?rtext=55.807719%2C37.638467~55.812378%2C37.636016&amp;rtt=pd" target="_blank" rel="noopener">Пешком от метро <svg aria-hidden="true" class="icon"><use href="#go"/></svg></a></div>
  </div>
  <div class="map">
-  <iframe title="PROSPECT на Яндекс Картах, проспект Мира, 101, строение 2" src="https://yandex.ru/map-widget/v1/?ll=37.636016%2C55.812378&amp;z=17&amp;pt=37.636016%2C55.812378%2Cpm2vll&amp;l=map&amp;lang=ru_RU" loading="lazy" allowfullscreen></iframe>
-  <a class="maplink" href="https://yandex.ru/maps/org/prospect/46140611362/?ll=37.636016%2C55.812378&amp;z=18" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>PROSPECT в Яндекс Картах <svg aria-hidden="true" class="icon"><use href="#go"/></svg></a>
+  <a class="plan" href="https://yandex.ru/maps/org/prospect/46140611362/?ll=37.636016%2C55.812378&amp;z=18" target="_blank" rel="noopener" aria-label="Открыть PROSPECT в Яндекс Картах"><img src="media/walk.svg" width="800" height="608" alt="Пешком от метро Алексеевская до PROSPECT через переход и вдоль проспекта Мира"><span class="maplink">Яндекс Карты <svg aria-hidden="true" class="icon"><use href="#go"/></svg></span></a>
+  <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
  </div>
 </section>
 <section class="wrap block photos" id="photos" aria-labelledby="photos-title">
@@ -517,6 +529,7 @@ html:has(dialog[open]){overflow:hidden}
   function random(bytes) { return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), n => n.toString(16).padStart(2,"0")).join(""); }
   const endpoints = ["https://ecnyesvlqukmbjuivucq.supabase.co/functions/v1/csii-loft-vote-dec25?resource=suggestions", "https://ecnyesvlqukmbjuivucq.functions.supabase.co/csii-loft-vote-dec25?resource=suggestions", "https://moscow-loft-vote-dec25.carlafloriano1958.chatgpt.site/api/suggestions"];
   /* SAME_ORIGIN_BOARD */
+  if(location.hostname.endsWith(".layero.app") || location.hostname.endsWith(".layero.dev")) endpoints.pop();
   let preferred = 0, pending = parse("pending",null);
   let owner = read("owner");
   if (!/^[a-f0-9]{48}$/.test(owner || "")) { owner=random(24);save("owner",owner); }
@@ -527,24 +540,47 @@ html:has(dialog[open]){overflow:hidden}
   form.addEventListener("input",() => save("draft",JSON.stringify(fields())));
   async function request(payload, before) {
     const order = [preferred,...endpoints.map((_,i)=>i).filter(i=>i!==preferred)];
-    for (const i of order) {
+    const controllers=new Set();
+    function stopAll(){ controllers.forEach(c=>c.abort()); }
+    async function send(i) {
       const url = new URL(endpoints[i],location.href);
       if (before) url.searchParams.set("before",String(before));
-      const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(),8000);
+      const ctrl = new AbortController();
+      controllers.add(ctrl);
+      const timer=setTimeout(()=>ctrl.abort(),payload?9000:12500);
       try {
-        const opts = {method:payload?"POST":"GET",cache:"no-store",credentials:"omit",signal:ctrl.signal};
-        if (payload) {
-          opts.headers = {"Content-Type":url.hostname.includes(".supabase.co")?"text/plain;charset=UTF-8":"application/json"};
-          opts.body = JSON.stringify(payload);
+        const opts={method:payload?"POST":"GET",cache:"no-store",credentials:"omit",signal:ctrl.signal};
+        if(payload){
+          opts.headers={"Content-Type":url.hostname.includes(".supabase.co")?"text/plain;charset=UTF-8":"application/json"};
+          opts.body=JSON.stringify(payload);
         }
-        const res = await fetch(url,opts);
+        const res=await fetch(url,opts);
         if (!res.ok) throw Error();
-        const data = await res.json();
-        if (payload?.action === "add" ? data.note?.id !== payload.id :
-            payload?.action === "remove" ? data.removed !== payload.id : !Array.isArray(data.notes)) throw Error();
-        preferred = i;
+        const data=await res.json();
+        if (payload?.action==="add" ? data.note?.id!==payload.id :
+            payload?.action==="remove" ? data.removed!==payload.id : !Array.isArray(data.notes)) throw Error();
+        preferred=i;
         return data;
-      } catch {} finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); controllers.delete(ctrl); }
+    }
+    // A read can fall back before a slow connection times out. Writes stay sequential and reuse the same id.
+    if(!payload) return new Promise((resolve,reject)=>{
+      let done=false,errors=0;
+      const timers=[];
+      function attempt(n){
+        if(done || n>=order.length)return;
+        send(order[n]).then(data=>{
+          if(done)return;
+          done=true; timers.forEach(clearTimeout);stopAll();resolve(data);
+        }).catch(()=>{
+          if(!done && ++errors===order.length)reject(Error("Нет ответа"));
+        });
+      }
+      order.forEach((_,n)=>timers.push(setTimeout(()=>attempt(n),n*1800)));
+    });
+    for(const i of order){
+      try{return await send(i)}catch{}
+      status.textContent="Проверяем, сохранилось ли изменение…";
     }
     throw Error("Нет подтверждения сервера");
   }
