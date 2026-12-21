@@ -8,7 +8,7 @@
 <title>Корпоратив ЦСИИ • PROSPECT • 24 декабря 2026</title>
 <meta name="description" content="24 декабря, четверг. Большой фиолетовый зал с VIP-зоной в PROSPECT. Москва, проспект Мира, 101, стр. 2. Зал забронирован с 16:00 до 02:00.">
 <meta property="og:title" content="Корпоратив ЦСИИ • 24 декабря в PROSPECT">
-<meta property="og:description" content="Москва, проспект Мира, 101, стр. 2 • м. Алексеевская. Бронь с 16:00 до 02:00. Маршрут, фотографии и доска идей.">
+<meta property="og:description" content="Москва, проспект Мира, 101, стр. 2 • м. Алексеевская. Бронь с 16:00 до 02:00. Маршрут, фотографии, опросы и доска идей.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://andrejk-blip.github.io/loft-guide/media/prospect-1.webp">
@@ -303,10 +303,119 @@ html:has(dialog[open]){overflow:hidden}
 @media(min-width:721px) and (max-width:920px){.hours strong{font-size:20px}.map{aspect-ratio:1.03}}
 @media(max-width:520px){.map{aspect-ratio:1.075}.map .credit{font-size:10px}.map .maplink{left:6px;bottom:17px;font-size:12px;padding:8px 11px}.map .maplink .icon{width:14px;height:14px}}
 
+.mobile-pics{display:none}.composer{scroll-margin-top:12px}
+
+#offline{background:var(--lilac);color:#110f17;padding:10px 6%;font-size:15px;text-align:center}
+
+.lavender{color:#1a1025;background:var(--lilac)}
+.lavender:hover{background:#d9c6ff}
+.polls{background:#211b2e;border-block:1px solid var(--line);position:relative}
+.polls h2{color:#d2beff}
+.polls h3{line-height:1.13;font-size:clamp(23px,2.1vw,30px);letter-spacing:-.04em;font-weight:660;overflow-wrap:anywhere;white-space:pre-wrap}
+.polls button:disabled{opacity:.6}
+.polls .section-head{margin-bottom:20px}
+.polls .hint{color:#cbc3d8;font-size:15px;line-height:1.42;overflow-wrap:anywhere}
+.compose-head,.compose-foot,.option-input,.poll-bar,.poll-bottom,.vote-actions,.poll-head,.result-label,.multiline,.poll-meta,.poll-by,.poll-edit{display:flex;align-items:center;gap:12px}
+.poll-bar,.compose-head,.poll-head,.result-label,.poll-bottom{justify-content:space-between}
+.poll-bar{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;min-height:44px}
+.poll-bar strong{font-weight:550;letter-spacing:-.02em;color:#e5ddf6}
+.polls .link{font-size:15px;gap:7px}
+.polls .x .icon,.poll-edit .x .icon{transform:rotate(45deg)}
+.composer,.poll-card{border:1px solid #ffffff29;background:#141019;border-radius:22px;padding:clamp(19px,2.3vw,34px);min-width:0}
+.compose-head{margin-bottom:20px}
+.compose-fields{display:grid;grid-template-columns:1.25fr 1fr;gap:5%}
+.compose-fields>div{min-width:0}
+.polls fieldset{margin:0;padding:0;border:0;min-width:0}
+.polls .field-title{font-size:17px;font-weight:550;margin-bottom:8px;display:block;padding:0}
+.polls .field-title small{font-weight:400;color:#bbb1ca;font-size:14px;margin-left:6px}
+.polls input[type=text],.polls textarea{background:#251f2f;border:1px solid #fff3;border-radius:12px;padding:12px 14px;min-height:46px;color:var(--text);width:100%;font-size:16px;min-width:0;display:block;line-height:1.4}
+.polls textarea{resize:vertical;margin-bottom:18px}
+.polls input::placeholder,.polls textarea::placeholder{color:#ada4bd}
+.option-input{margin:8px 0;gap:8px}
+.option-input .circle{border-color:transparent;width:40px;height:40px;color:var(--muted)}
+.option-input .circle:disabled{visibility:hidden}
+#add-option{color:var(--lilac)}
+.switch-row{display:flex;gap:4px;padding:4px;background:#282333;border-radius:14px}
+.switch-row label{flex:1;position:relative;cursor:pointer}
+.switch-row input,.pick input{position:absolute;opacity:0;width:1px;height:1px;left:8px;top:50%}
+.switch-row span{display:grid;place-items:center;min-height:42px;border-radius:11px;font-weight:500;font-size:15px}
+.switch-row input:checked+span{background:var(--lilac);color:#140c21}
+.switch-row input:focus-visible+span,.pick input:focus-visible+.pick-view{outline:2px solid var(--lime);outline-offset:3px}
+.settings .hint{margin-top:10px}
+.multiline{margin:22px 0;border-block:1px solid var(--line);padding-block:20px;cursor:pointer;line-height:1.3}
+.multiline input{width:21px;height:21px;accent-color:var(--lime);margin:0;flex:none}
+.compose-foot{border-top:1px solid var(--line);margin-top:20px;padding-top:23px;gap:15px 25px;flex-wrap:wrap}
+.compose-foot .hint{max-width:48ch}
+.polls [data-error=true]{color:#ffb6ab}
+#poll-message:not(:empty){padding:12px 0}
+#poll-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+#poll-list:not(:empty){margin-top:18px}
+.poll-card{display:flex;flex-direction:column;scroll-margin-block-start:18px;gap:17px;transition:border-color .2s}
+.poll-card:only-child{grid-column:span 2;width:min(100%,865px)}
+.poll-card:target{border-color:var(--lilac)}
+.poll-head{gap:8px;min-height:40px}
+.poll-head .circle{width:40px;height:40px}
+.poll-meta{gap:9px;flex-wrap:wrap;font-size:14px;color:#ddd5ec}
+.poll-mode{display:flex;align-items:center;gap:6px;color:var(--lilac);font-weight:500}
+.poll-mode .icon{width:17px;height:17px}
+.poll-card.closed .poll-mode{color:#d6d3db}
+.poll-by{margin-top:9px;font-size:14px;color:#c5becf;word-break:break-word}
+.poll-editor,.results{display:grid;gap:9px}
+.poll-editor .hint,.results .hint{margin-bottom:4px;font-size:14px}
+.pick{cursor:pointer;position:relative}
+.pick-view,.result{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1px solid #ffffff26;border-radius:13px;background:#261f31;font-size:16px;overflow-wrap:anywhere;line-height:1.35}
+.pick-view::before{content:'';flex:none;width:17px;height:17px;border-radius:50%;border:1.5px solid #aaa1b7}
+.pick input[type=checkbox]+.pick-view:before{border-radius:5px}
+.pick:hover .pick-view{border-color:#bca2e077}
+.pick input:checked+.pick-view{border-color:var(--lilac);background:#30243f}
+.pick input:checked+.pick-view:before{border-color:var(--lilac);background:var(--lilac);box-shadow:inset 0 0 0 4px #30243f}
+.pick input[type=checkbox]:checked+.pick-view:before{content:'✓';background:var(--lilac);font-size:14px;font-weight:700;line-height:16px;text-align:center;color:#15101c;box-shadow:none}
+.sign{display:grid;gap:5px;margin-top:8px;font-size:15px;font-weight:500}
+.vote-actions,.poll-bottom,.poll-edit{flex-wrap:wrap;gap:5px 16px}
+.vote-actions{margin-top:8px}
+.vote-actions .btn{font-size:16px;height:47px;padding-inline:20px}
+.vote-actions .link,.poll-edit .link{font-size:14px;color:#e7dafa}
+.vote-actions .link:hover,.poll-edit .link:hover{color:var(--lime)}
+.poll-bottom{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:#c9c2d2}
+.poll-bottom:has(.poll-edit:empty){padding-top:16px}
+.poll-edit .link:last-child{color:#ffa99b}
+.result{display:block;position:relative;overflow:hidden;padding:0}
+.result::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--vote);background:#bb98ff38}
+.result.mine{border-color:var(--lime)}
+.result.mine:before{background:#cef85422}
+.result-label{position:relative;line-height:1.35;padding:13px 14px}
+.result-label b{flex:none;font-size:14px;font-weight:500;white-space:nowrap;letter-spacing:-.05em}
+.result.mine b{color:var(--lime)}
+.result small{display:block;position:relative;margin:-5px 14px 12px;color:#e3dded;font-size:14px;overflow-wrap:anywhere}
+.poll-alert:empty{display:none}
+.poll-alert:not(:empty){margin-block:-5px 0;color:var(--lime);font-size:15px}
+.poll-alert[data-error=true]{color:#ffb6ab}
+@media(min-width:921px) and (max-width:1100px){.mast nav{gap:16px;font-size:14px}.actions{gap:10px}.actions .btn{padding-inline:19px}}
+@media(min-width:721px) and (max-width:920px){.actions .btn{padding-inline:13px;font-size:15px;gap:6px}.actions{gap:8px}.preview{padding:0 12px;height:50px}.preview .mini{display:none}}
+@media(max-width:850px){#poll-list{grid-template-columns:minmax(0,1fr)}.poll-card:only-child{grid-column:auto}.compose-fields{grid-template-columns:100%;gap:16px}}
+@media(max-width:720px){
+ .poster{padding-bottom:28px}.actions{gap:9px 8px}.actions .btn{height:46px}
+ .actions .mobile-pics{display:inline-flex!important}
+ .polls .section-head .btn{margin-top:17px;height:48px}
+ .polls .section-head{margin-bottom:0}
+ #composer{margin-top:18px}.composer,.poll-card{padding:17px;border-radius:18px}
+ .compose-foot{gap:9px 14px}.compose-foot .btn{font-size:15px;padding-inline:14px;height:46px}
+ .switch-row span{font-size:14px}.option-input{gap:0}.option-input .circle{width:33px}
+ .polls .field-title{font-size:16px}.multiline{font-size:15px}
+ .polls .hint{font-size:14px}.poll-meta{font-size:13px;gap:5px 8px}
+ .poll-card{gap:14px}.pick-view,.result-label{font-size:15px;padding:12px}
+ .poll-bar strong{font-size:15px}.poll-bar .link{font-size:14px}
+ .vote-actions{gap:4px 12px}.vote-actions .btn{font-size:15px;padding-inline:15px}
+ .vote-actions .link{font-size:14px}
+}
+
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;height:0;width:0;overflow:hidden">
+ <symbol id="bars" viewBox="0 0 24 24"><path d="M5 19v-7m7 7V4m7 15V8" stroke-width="3.3"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 3q4 1 4 6"/></symbol>
  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></symbol>
  <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
  <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -322,11 +431,12 @@ html:has(dialog[open]){overflow:hidden}
  <symbol id="mark" viewBox="0 0 40 40"><g stroke-width="4.6" stroke-linecap="butt"><path d="M20 0v40M0 20h40M10 2.7l20 34.6M2.7 10l34.6 20M2.7 30l34.6-20M10 37.3l20-34.6"/></g></symbol>
 </svg>
 <a class="skip" href="#address">К адресу</a>
+<div hidden id="offline" role="status">Нет связи. Адрес и схема доступны, для голосования и стикеров нужен интернет.</div>
 <div class="cover" id="top">
  <div class="backdrop"><img width="1920" height="1440" fetchpriority="high" src="media/prospect-1.webp" alt=""></div>
  <header class="wrap mast">
   <a class="brand" href="#top"><svg aria-hidden="true" class="icon"><use href="#mark"/></svg>ЦСИИ</a>
-  <nav aria-label="Разделы"><a href="#address">Как добраться</a><a href="#photos">Фото</a><a href="#info">Условия</a><a href="#suggestions">Доска идей</a></nav>
+  <nav aria-label="Разделы"><a href="#address">Как добраться</a><a href="#polls">Опросы</a><a href="#photos">Фото</a><a href="#info">Условия</a><a href="#suggestions">Доска идей</a></nav>
   <div class="tools">
    <button id="music" class="sound" aria-label="Включить музыку" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundlabel">Музыка</span></button>
    <button class="share circle" aria-label="Поделиться приглашением" title="Поделиться приглашением"><svg aria-hidden="true" class="icon"><use href="#share"/></svg></button>
@@ -348,7 +458,9 @@ html:has(dialog[open]){overflow:hidden}
   </div>
   <div class="actions">
    <a class="btn lime" href="#address"><svg aria-hidden="true" class="icon"><use href="#route"/></svg>Как добраться</a>
+   <a class="btn lavender" href="#polls"><svg aria-hidden="true" class="icon"><use href="#bars"/></svg>Опросы</a>
    <a class="btn glass" href="#suggestions"><svg aria-hidden="true" class="icon"><use href="#sticker"/></svg>Доска идей</a>
+   <button class="btn glass mobile-pics" type="button" data-open="0"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>Все 8 фото</button>
   </div>
   <button class="preview" type="button" data-open="0" aria-label="Открыть галерею из восьми фотографий"><span class="mini"><img src="media/prospect-5.webp" alt=""><img src="media/prospect-3.webp" alt=""></span>Все 8 фото <svg aria-hidden="true" class="icon"><use href="#go"/></svg></button>
  </main>
@@ -366,6 +478,49 @@ html:has(dialog[open]){overflow:hidden}
   <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
  </div>
 </section>
+<section id="polls" class="block polls" aria-labelledby="poll-title">
+ <div class="wrap">
+  <div class="section-head">
+   <div><h2 id="poll-title">Опросы</h2><p>Задай вопрос команде или проголосуй в уже созданном опросе.</p></div>
+   <button type="button" class="btn lime" id="start-poll" aria-controls="composer" aria-expanded="false"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg>Создать опрос</button>
+  </div>
+  <form id="composer" class="composer" hidden>
+   <div class="compose-head"><h3>Новый опрос</h3><button type="button" id="hide-editor" class="circle x" aria-label="Свернуть форму"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button></div>
+   <div class="compose-fields">
+    <div>
+     <label class="field-title" for="question">Вопрос</label>
+     <textarea id="question" rows="2" placeholder="Например, во что сыграем после ужина?" required maxlength="200"></textarea>
+     <div class="field-title">Варианты ответа</div>
+     <div id="options"></div>
+     <button id="add-option" type="button" class="link"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg>Добавить вариант</button>
+    </div>
+    <div class="settings">
+     <fieldset>
+      <legend class="field-title">Как голосуем?</legend>
+      <div class="switch-row">
+       <label><input type="radio" name="mode" value="anon" checked><span>Анонимно</span></label>
+       <label><input type="radio" name="mode" value="named"><span>С подписью</span></label>
+      </div>
+      <p class="hint" id="mode-help" aria-live="polite"></p>
+     </fieldset>
+     <label class="multiline"><input type="checkbox" id="multiple">Можно выбрать несколько вариантов</label>
+     <label class="field-title" for="created-by">Автор опроса <small>по желанию</small></label>
+     <input id="created-by" maxlength="48" type="text" placeholder="Имя или ник" autocomplete="off">
+     <p class="hint">Оставь поле пустым, чтобы задать вопрос без подписи. Если укажешь имя, оно появится под вопросом.</p>
+    </div>
+   </div>
+   <div class="compose-foot">
+    <button id="publish" class="btn lime" type="submit">Опубликовать <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></button>
+    <button id="cancel-poll" class="link" type="button">Отмена</button>
+    <div id="editor-status" class="hint" role="status"></div>
+   </div>
+  </form>
+  <div class="poll-bar"><strong id="poll-count"></strong><button class="link" id="refresh-polls" type="button"><svg aria-hidden="true" class="icon"><use href="#refresh"/></svg>Обновить</button></div>
+  <div id="poll-message" class="hint" role="status">Загружаем опросы…</div>
+  <div id="poll-list" aria-label="Опросы команды"></div>
+ </div>
+</section>
+
 <section class="wrap block photos" id="photos" aria-labelledby="photos-title">
  <div class="section-head"><div><h2 id="photos-title">Внутри PROSPECT</h2><p>Большой фиолетовый зал и VIP-зона. Всего 83&nbsp;м².</p></div>
  <button class="btn glass" data-open="0"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>Все 8 фото</button></div>
@@ -455,7 +610,7 @@ html:has(dialog[open]){overflow:hidden}
   }
   document.querySelectorAll(".copy").forEach(button=>button.onclick=()=>copy("Москва, проспект Мира, 101, стр. 2","Адрес скопирован"));
   document.querySelectorAll(".share").forEach(button=>button.onclick=async()=>{
-    const url=new URL("./?prospect=2412",location.href).href;
+    const url=new URL("./?event=2412",location.href).href;
     if(navigator.share){
       try{await navigator.share({title:document.title,text:"Корпоратив ЦСИИ • 24 декабря, PROSPECT. Москва, проспект Мира, 101, стр. 2.",url});return}
       catch(e){if(e.name==="AbortError")return}
@@ -506,6 +661,15 @@ html:has(dialog[open]){overflow:hidden}
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))select(current+(dx<0?1:-1));touch=null;
   },{passive:true});
   if(/^#(vote|poll|compare|catalog|loft-|bar|shortlist|finalists)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+})();
+
+(() => {
+ if("serviceWorker" in navigator && location.protocol==="https:"){
+    navigator.serviceWorker.register("./event-worker.js",{scope:"./",updateViaCache:"none"}).catch(()=>{});
+ }
+ const banner=document.getElementById("offline");
+ const online=()=>{banner.hidden=navigator.onLine};
+ window.addEventListener("online",online);window.addEventListener("offline",online);online();
 })();
 
 (() => {
@@ -658,5 +822,330 @@ html:has(dialog[open]){overflow:hidden}
   setInterval(()=>{if (!document.hidden && !expanded) void load();},15000);
   void load();
 })();
+(() => {
+ "use strict";
+ const get=id=>document.getElementById(id);
+ const node=(tag,cls="",value="")=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value)el.textContent=value;return el};
+ const icon=id=>{
+   const ns="http://www.w3.org/2000/svg";
+   const svg=document.createElementNS(ns,"svg"),use=document.createElementNS(ns,"use");
+   svg.setAttribute('class','icon');svg.setAttribute('aria-hidden','true');use.setAttribute('href','#'+id);svg.append(use);return svg
+ };
+ const button=(label,cls,act)=>{const b=node('button',cls,label);b.type="button";b.onclick=act;return b};
+ const round=(title,symbol,act)=>{
+   const b=button("","circle"+(symbol==='plus'?" x":""),act);b.title=title;b.setAttribute("aria-label",title);b.append(icon(symbol));return b
+ };
+ const random=bytes=>Array.from(crypto.getRandomValues(new Uint8Array(bytes)),n=>n.toString(16).padStart(2,"0")).join("");
+ const prefix="csii-prospect-questions-v1:";
+ const memory=new Map();
+ function read(k){try{return JSON.parse(localStorage.getItem(prefix+k))??memory.get(k)}catch{return memory.get(k)}}
+ function save(k,val){
+   memory.set(k,val);
+   try{if(val===null)localStorage.removeItem(prefix+k);else localStorage.setItem(prefix+k,JSON.stringify(val));return true}
+   catch{return false}
+ }
+ function capability(id,kind){
+   const key=kind+":"+id,stored=read(key);
+   if(/^[a-f0-9]{48}$/.test(stored||""))return stored;
+   const secret=random(24);save(key,secret);return secret
+ }
+ const endpoints=["https://ecnyesvlqukmbjuivucq.supabase.co/functions/v1/csii-prospect-questions","https://ecnyesvlqukmbjuivucq.functions.supabase.co/csii-prospect-questions"];
+ if(location.hostname.endsWith(".layero.app")||location.hostname.endsWith(".layero.dev"))endpoints.unshift("/api/polls");
+ const errors={options:"Нужно от 2 до 10 разных вариантов.",name:"Для открытого голосования нужна подпись.",choices:"Проверь выбранные варианты.",closed:"Автор уже закрыл опрос.",missing:"Автор убрал этот опрос.",conflict:"Опрос с таким номером уже создан.",limit:"Слишком много опросов. Попробуй позже.",forbidden:"Этим опросом можно управлять только в браузере автора.",invalid:"Проверь вопрос и варианты ответа."};
+ let preferred=0;
+ async function api(payload=null,waiting=()=>{}){
+   if(navigator.onLine===false)throw Error("Нет связи. Проверь интернет и повтори попытку.");
+   const order=[preferred,...endpoints.map((_,i)=>i).filter(i=>i!==preferred)];
+   const active=new Set();
+   async function fetchOne(i){
+     const ctrl=new AbortController();active.add(ctrl);
+     const opts={method:payload?"POST":"GET",signal:ctrl.signal,credentials:"omit",cache:"no-store",referrerPolicy:"strict-origin"};
+     if(payload){opts.body=JSON.stringify(payload);opts.headers={"Content-Type":endpoints[i].startsWith("/")?"application/json":"text/plain;charset=UTF-8"}}
+     const timer=setTimeout(()=>ctrl.abort(),payload?9000:10500);
+     try{
+       const r=await fetch(endpoints[i],opts),data=await r.json();
+       if(!r.ok||data.error){
+         const code=data.error;
+         if(Object.prototype.hasOwnProperty.call(errors,code))throw Object.assign(Error(errors[code]),{reason:code});
+         throw Error();
+       }
+       if(payload?(payload.action==="remove"?data.removed!==payload.id:data.poll?.id!==payload.id):!Array.isArray(data.polls))throw Error();
+       preferred=i;return data;
+     }finally{clearTimeout(timer);active.delete(ctrl)}
+   }
+   if(payload){
+     for(const i of order){
+       try{return await fetchOne(i)}catch(e){if(e.reason)throw e;waiting()}
+     }
+     throw Error("Нет подтверждения от сервера. Повтори отправку — второй голос не добавится.");
+   }
+   return new Promise((ok,fail)=>{
+     let done=false,failed=0;
+     const timers=order.map((i,n)=>setTimeout(async()=>{
+       if(done)return;
+       try{
+         const result=await fetchOne(i);if(done)return;done=true;
+         timers.forEach(clearTimeout);active.forEach(c=>c.abort());ok(result)
+       }catch{if(!done && ++failed===order.length)fail(Error("Не удалось загрузить опросы. Нажми «Обновить», чтобы попробовать снова."))}
+     },1600*n));
+   })
+ }
+ const composer=get("composer"),start=get("start-poll"),editorStatus=get("editor-status"),options=get("options");
+ const wall=get("poll-list"),msg=get("poll-message"),refresh=get("refresh-polls"),counter=get("poll-count");
+ const views=new Map(),drafts=new Map(),sending=new Set(),cards=new Map(),messages=new Map();
+ let polls=[],loaded=false,reading=false,revision=0,creating=false,visible=false,firstDeep=true;
+ const setStatus=(el,text="",bad=false)=>{el.textContent=text;el.dataset.error=String(bad)};
+ function updateMode(){
+   get("mode-help").textContent=composer.elements.mode.value==="named"?
+     "Каждый участник укажет имя или ник. Все, у кого есть ссылка, увидят подписи рядом с ответами.":
+     "Видно только число голосов. Имя для ответа не нужно.";
+ }
+ function recount(){
+   [...options.children].forEach((row,i)=>{
+     row.firstChild.placeholder="Вариант "+(i+1);row.firstChild.setAttribute("aria-label","Вариант "+(i+1));
+     row.lastChild.disabled=options.children.length<=2;
+     row.lastChild.setAttribute("aria-label","Убрать вариант "+(i+1))
+   });
+   get("add-option").hidden=options.children.length>=10;
+ }
+ function addOption(text="",focus=false){
+   if(options.children.length>=10)return;
+   const row=node("div","option-input"),input=node("input");
+   input.type="text";input.maxLength=90;input.required=true;input.value=text;
+   const del=round("Убрать вариант","plus",()=>{
+     if(options.children.length<=2)return;
+     const target=row.nextElementSibling||row.previousElementSibling;
+     row.remove();recount();target.firstChild.focus();saveDraft()
+   });
+   row.append(input,del);options.append(row);recount();
+   if(focus){input.focus();saveDraft()}
+ }
+ function values(){
+   const clean=x=>x.replace(/[\u0000-\u001f\u007f]+/g," ").trim();
+   return {question:clean(get("question").value),options:[...options.querySelectorAll("input")].map(x=>clean(x.value)),
+      named:composer.elements.mode.value==="named",multi:get("multiple").checked,author:clean(get("created-by").value)}
+ }
+ function saveDraft(){save("draft",values())}
+ function fillComposer(v){
+   get("question").value=v?.question||"";get("created-by").value=v?.author||"";
+   get("multiple").checked=!!v?.multi;composer.elements.mode.value=v?.named?"named":"anon";
+   options.replaceChildren();(Array.isArray(v?.options)&&v.options.length>=2?v.options:["",""]).forEach(x=>addOption(x));
+   updateMode()
+ }
+ function toggleForm(open){
+   if(creating)return;
+   composer.hidden=!open;start.setAttribute("aria-expanded",String(open));start.hidden=open;
+   if(open){composer.scrollIntoView({block:"start"});get("question").focus({preventScroll:true})}
+   else{start.focus({preventScroll:true});get("polls").scrollIntoView({block:"start"})}
+ }
+ start.onclick=()=>toggleForm(true);get("hide-editor").onclick=()=>toggleForm(false);
+ get("cancel-poll").onclick=()=>{if(creating)return;toggleForm(false)};
+ get("add-option").onclick=()=>addOption("",true);
+ composer.oninput=()=>{updateMode();saveDraft();setStatus(editorStatus)};
+ composer.addEventListener("keydown",ev=>{
+   if(ev.key==="Escape")toggleForm(false);
+   if(ev.key==="Enter"&&ev.target.parentElement?.classList.contains("option-input")){
+     ev.preventDefault();const next=ev.target.parentElement.nextElementSibling;
+     if(next)next.firstChild.focus();else if(options.children.length<10)addOption("",true)
+   }
+ });
+ fillComposer(read("draft"));
+ function setLock(value){
+   creating=value;
+   for(const c of composer.querySelectorAll("input,textarea,button"))c.disabled=value;
+   if(!value)recount();
+ }
+ composer.onsubmit=async ev=>{
+   ev.preventDefault();if(creating)return;
+   const data=values();
+   const problem=(message,el)=>{setStatus(editorStatus,message,true);el.focus()};
+   if(!data.question)return problem("Напиши вопрос.",get("question"));
+   const seen=new Set();
+   for(const [i,opt] of data.options.entries()){
+     const key=opt.toLowerCase(),el=options.children[i].firstChild;
+     if(!opt)return problem("Заполни вариант или убери его.",el);
+     if(seen.has(key))return problem("Варианты должны отличаться.",el);
+     seen.add(key)
+   }
+   const signature=JSON.stringify(data);
+   let pending=read("pending");
+   if(!pending||pending.signature!==signature){pending={id:random(16),signature};save("pending",pending)}
+   const id=pending.id,token=capability(id,"owner");
+   setLock(true);revision++;setStatus(editorStatus,"Публикуем…");
+   try{
+     const {poll}=await api({action:"create",id,token,...data},()=>setStatus(editorStatus,"Ждем подтверждения…"));
+     save("pending",null);save("draft",null);fillComposer(null);setStatus(editorStatus);
+     setLock(false);composer.hidden=true;start.hidden=false;start.setAttribute("aria-expanded","false");
+     messages.set(id,["Опрос опубликован. Можно поделиться ссылкой."]);
+     polls=[poll,...polls.filter(p=>p.id!==id)];paint();
+     cards.get(id).scrollIntoView({block:"start"});
+     if(!loaded)loadPolls()
+   }catch(e){setStatus(editorStatus,e.message.replace("второй голос не добавится","опрос не продублируется"),true)}
+   finally{setLock(false)}
+ };
+ function personCount(n){return n+" "+(n%10===1&&n%100!==11?"участник":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"участника":"участников")}
+ function showFeedback(id,text,bad=false){
+   messages.set(id,[text,bad]);const el=cards.get(id)?.querySelector(".poll-alert");if(el)setStatus(el,text,bad)
+ }
+ function mode(id,view){
+   views.set(id,view);messages.delete(id);
+   const p=polls.find(x=>x.id===id);if(p)redraw(p)
+ }
+ async function share(p){
+   const url=new URL("./?event=2412#poll-"+p.id,location.href).href;
+   if(navigator.share){
+     try{await navigator.share({title:"Опрос ЦСИИ",text:p.question,url});return}catch(e){if(e.name==="AbortError")return}
+   }
+   try{await navigator.clipboard.writeText(url);showFeedback(p.id,"Ссылка на опрос скопирована.")}
+   catch{window.prompt("Ссылка на опрос",url)}
+ }
+ function redraw(p){
+   const card=cards.get(p.id);if(!card)return;
+   const id=p.id,mine=read("mine:"+id),owner=read("owner:"+id);
+   const state=p.closed?"results":views.get(id)||(mine?"results":"edit");
+   card.className="poll-card"+(p.closed?" closed":"");
+   const head=node("div","poll-head"),meta=node("div","poll-meta");
+   const kind=node("span","poll-mode",p.named?"С подписью":"Анонимно");kind.prepend(icon(p.named?"people":"lock"));
+   meta.append(kind,node("span","",p.multi?"Несколько вариантов":"Один вариант"));
+   head.append(meta,round("Поделиться опросом","share",()=>share(p)));
+   const top=node("div"),title=node("h3","",p.question);title.id="q-"+id;
+   top.append(title);if(p.author)top.append(node("p","poll-by","Автор — "+p.author));
+   const control=node("div","vote-actions"),content=node("div",state==="edit"?"poll-editor":"results");
+   const draft=drafts.get(id)||{choices:[...(mine?.choices||[])],name:mine?.name||""};
+   if(state==="edit"){
+     const group=node("div","poll-editor");group.setAttribute("role",p.multi?"group":"radiogroup");group.setAttribute("aria-labelledby",title.id);
+     p.options.forEach((v,i)=>{
+       const label=node("label","pick"),check=node("input");check.type=p.multi?"checkbox":"radio";check.name="answer-"+id;
+       check.value=String(i);check.checked=draft.choices.includes(i);
+       check.onchange=()=>{
+        draft.choices=Array.from(group.querySelectorAll("input:checked"),x=>Number(x.value));
+        drafts.set(id,draft);showFeedback(id,"")
+       };
+       label.append(check,node("span","pick-view",v.text));group.append(label);
+     });
+     content.append(group);
+     let sign;
+     if(p.named){
+       const wrap=node("label","sign","Подпись к ответу");
+       sign=node("input");sign.type="text";sign.maxLength=48;sign.placeholder="Имя или ник";sign.autocomplete="off";
+       sign.value=draft.name;sign.oninput=()=>{draft.name=sign.value;drafts.set(id,draft)};
+       wrap.append(sign);content.append(wrap,node("p","hint","Все, у кого есть ссылка, увидят твое имя и выбор."));
+     }else content.append(node("p","hint","В результатах будут только числа, без имен."));
+     const cast=()=>{
+       if(!draft.choices.length){showFeedback(id,"Выбери вариант ответа.",true);return}
+       if(p.named&&!draft.name.trim()){showFeedback(id,"Для этого опроса нужна подпись.",true);sign.focus();return}
+       const vote={choices:[...draft.choices]};if(p.named)vote.name=draft.name.trim();
+       mutate(p,"vote",vote)
+     };
+     if(sign)sign.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();cast()}};
+     control.append(button(mine?"Сохранить ответ":"Голосовать","btn lime",cast),
+       button("Результаты","link",()=>mode(id,"results")));
+   }else{
+     p.options.forEach((v,i)=>{
+       const chosen=mine?.choices?.includes(i),percent=p.total?Math.round(v.count*100/p.total):0;
+       const item=node("div","result"+(chosen?" mine":""));item.style.setProperty("--vote",percent+"%");
+       const row=node("div","result-label");
+       row.append(node("span","",(chosen?"✓ ":"")+v.text),node("b","",v.count+" · "+percent+"%"));item.append(row);
+       if(p.named && v.names?.length)item.append(node("small","",v.names.join(", ")));
+       content.append(item)
+     });
+     if(p.multi)content.append(node("p","hint","Проценты считаются от числа участников. Можно выбрать несколько ответов."));
+     if(!p.closed){
+       control.append(button(mine?"Изменить ответ":"К голосованию","link",()=>mode(id,"edit")));
+       if(mine)control.append(button("Снять голос","link",()=>mutate(p,"withdraw")))
+     }
+   }
+   const bottom=node("div","poll-bottom"),manage=node("div","poll-edit");
+   bottom.append(node("span","",(p.closed?"Завершен · ":"")+personCount(p.total)),manage);
+   if(owner){
+     manage.append(button(p.closed?"Открыть снова":"Завершить","link",()=>mutate(p,p.closed?"open":"close")),
+       button("Удалить","link",()=>{if(confirm("Удалить опрос вместе со всеми ответами?"))mutate(p,"remove")}));
+   }
+   const alert=node("div","poll-alert");alert.setAttribute("role","status");
+   if(messages.has(id))setStatus(alert,...messages.get(id));
+   card.replaceChildren(head,top,content);if(control.childElementCount)card.append(control);
+   card.append(alert,bottom);card.setAttribute("aria-labelledby",title.id);
+   lockCard(id,sending.has(id))
+ }
+ function lockCard(id,busy){
+   const card=cards.get(id);if(!card)return;
+   card.setAttribute("aria-busy",String(busy));
+   for(const c of card.querySelectorAll("input,button"))c.disabled=busy
+ }
+ async function mutate(p,action,extra={}){
+   const id=p.id;if(sending.has(id))return;
+   const ballot=action==="vote"||action==="withdraw";
+   const token=ballot?capability(id,"ballot"):read("owner:"+id);
+   if(!token)return;
+   sending.add(id);revision++;lockCard(id,true);
+   showFeedback(id,action==="vote"?"Сохраняем ответ…":"Сохраняем…");
+   try{
+     const data=await api({action,id,token,...extra},()=>showFeedback(id,"Запрашиваем подтверждение…"));
+     if(action==="remove"){
+       polls=polls.filter(x=>x.id!==id);["mine","owner","ballot"].forEach(k=>save(k+":"+id,null));
+       views.delete(id);drafts.delete(id);messages.delete(id);
+       if(location.hash==="#poll-"+id)history.replaceState(null,"","#polls");
+     }else{
+       polls=polls.map(x=>x.id===id?data.poll:x);
+       if(ballot){save("mine:"+id,action==="vote"?extra:null);drafts.delete(id)}
+       views.set(id,action==="withdraw"?"edit":"results");
+       messages.set(id,[{vote:"Ответ учтен.",withdraw:"Голос снят.",close:"Опрос завершен.",open:"Опрос снова открыт."}[action]])
+     }
+     paint(id);
+   }catch(e){
+     showFeedback(id,e.message,true);
+     if(["missing","closed"].includes(e.reason))setTimeout(()=>loadPolls(),50)
+   }finally{sending.delete(id);lockCard(id,false)}
+ }
+ function jump(){
+   const match=location.hash.match(/^#poll-([a-f0-9]{32})$/);if(!match)return;
+   const card=cards.get(match[1]);
+   if(card)card.scrollIntoView({block:"start"});
+   else{get("polls").scrollIntoView({block:"start"});if(loaded)setStatus(msg,"Этот опрос уже удален.")}
+ }
+ function paint(forceId){
+   const ids=new Set(polls.map(p=>p.id));
+   for(const [id,card] of cards)if(!ids.has(id)){card.remove();cards.delete(id)}
+   let previous=null;
+   for(const p of polls){
+     let card=cards.get(p.id);
+     if(!card){card=node("article","poll-card");card.id="poll-"+p.id;cards.set(p.id,card)}
+     if((previous?previous.nextElementSibling:wall.firstElementChild)!==card)wall.insertBefore(card,previous?previous.nextElementSibling:wall.firstElementChild);
+     const signature=JSON.stringify(p);
+     if(p.id===forceId||(!sending.has(p.id)&&card.drawn!==signature)){
+        if(card.contains(document.activeElement) && !p.closed && !forceId && card.querySelector(".poll-editor")){
+           card.querySelector(".poll-bottom>span").textContent=personCount(p.total)
+        }else{redraw(p);card.drawn=signature}
+     }
+     previous=card
+   }
+   const open=polls.filter(p=>!p.closed).length;
+   counter.textContent=polls.length?"Открыто "+open+" из "+polls.length:"Пока нет опросов";
+   setStatus(msg,polls.length?"":"С чего начнем? Можно выбрать игру, музыку или меню на вечер.");
+ }
+ async function loadPolls(){
+   if(reading||creating||sending.size)return;
+   const prev=revision;reading=true;refresh.disabled=true;
+   if(!loaded)setStatus(msg,"Загружаем опросы…");
+   try{
+     const data=await api();if(prev!==revision)return;
+     loaded=true;polls=data.polls;paint();
+     if(firstDeep){firstDeep=false;jump()}
+   }catch(e){if(prev===revision)setStatus(msg,e.message,true)}
+   finally{refresh.disabled=false;reading=false}
+ }
+ refresh.onclick=loadPolls;
+ window.addEventListener("storage",e=>{if(e.key?.startsWith(prefix+"mine:")){const id=e.key.slice((prefix+"mine:").length);views.delete(id);drafts.delete(id);const p=polls.find(x=>x.id===id);if(p)redraw(p);loadPolls()}});
+ window.addEventListener("hashchange",()=>{if(location.hash==="#polls"||location.hash.startsWith("#poll-")){jump();loadPolls()}});
+ window.addEventListener("online",loadPolls);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&visible)loadPolls()});
+ if("IntersectionObserver" in window){
+   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!loaded)loadPolls()},{rootMargin:"350px"}).observe(get("polls"))
+ }else visible=true;
+ setInterval(()=>{if(visible&&!document.hidden)loadPolls()},25000);
+ if(location.hash.startsWith("#poll-"))jump();
+ loadPolls()
+})();
+
 </script>
 </body></html>
