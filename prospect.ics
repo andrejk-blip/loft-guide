@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//CSII//PROSPECT//RU
+BEGIN:VEVENT
+UID:csii-prospect-20261224@andrejk-blip.github.io
+DTSTAMP:20261221T164000Z
+DTSTART:20261224T130000Z
+DTEND:20261224T230000Z
+SUMMARY:Корпоратив ЦСИИ в PROSPECT (бронь зала)
+LOCATION:Москва\, проспект Мира\, 101\, стр. 2
+DESCRIPTION:Большой фиолетовый зал с VIP-зоной.
+  Бронь с 16:00 до 02:00 мск.\nhttps://yandex.ru/maps/org/pros
+ pect/46140611362/
+END:VEVENT
+END:VCALENDAR
