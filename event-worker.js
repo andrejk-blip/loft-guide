@@ -1,7 +1,7 @@
 "use strict";
 // Keep only public invitation assets here. API requests, replies and board data never enter the cache.
 const prefix="prospect-invite-241226-";
-const version=prefix+"r3";
+const version=prefix+"r4";
 const scope=new URL(self.registration.scope);
 const files=["media/walk.svg","media/csii-graffiti.webp","media/prospect-1.webp","media/rubik-cyrillic.woff2","media/rubik-latin.woff2","media/mono-latin.woff2","media/mono-cyrillic.woff2","prospect.ics"];
 const url=path=>new URL(path,scope).href;

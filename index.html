@@ -348,10 +348,8 @@ html:has(dialog[open]){overflow:hidden}
 .compose-foot .hint{max-width:48ch}
 .polls [data-error=true]{color:#ffb6ab}
 #poll-message:not(:empty){padding:12px 0}
-#poll-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-#poll-list:not(:empty){margin-top:18px}
 .poll-card{display:flex;flex-direction:column;scroll-margin-block-start:18px;gap:17px;transition:border-color .2s}
-.poll-card:only-child{grid-column:span 2;width:min(100%,865px)}
+.poll-card:only-child{width:min(100%,865px)}
 .poll-card:target{border-color:var(--lilac)}
 .poll-head{gap:8px;min-height:40px}
 .poll-head .circle{width:40px;height:40px}
@@ -392,7 +390,7 @@ html:has(dialog[open]){overflow:hidden}
 .poll-alert[data-error=true]{color:#ffb6ab}
 @media(min-width:921px) and (max-width:1100px){.mast nav{gap:16px;font-size:14px}.actions{gap:10px}.actions .btn{padding-inline:19px}}
 @media(min-width:721px) and (max-width:920px){.actions .btn{padding-inline:13px;font-size:15px;gap:6px}.actions{gap:8px}.preview{padding:0 12px;height:50px}.preview .mini{display:none}}
-@media(max-width:850px){#poll-list{grid-template-columns:minmax(0,1fr)}.poll-card:only-child{grid-column:auto}.compose-fields{grid-template-columns:100%;gap:16px}}
+@media(max-width:850px){.compose-fields{grid-template-columns:100%;gap:16px}}
 @media(max-width:720px){
  .poster{padding-bottom:28px}.actions{gap:9px 8px}.actions .btn{height:46px}
  .actions .mobile-pics{display:inline-flex!important}
@@ -409,6 +407,93 @@ html:has(dialog[open]){overflow:hidden}
  .vote-actions .link{font-size:14px}
 }
 
+#poll-stage{scroll-margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px}
+#poll-stage.many{margin-top:14px}
+#poll-nav{min-width:0}
+#questions{display:grid;gap:6px;max-height:min(65vh,640px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px}
+#questions button{display:flex;align-items:baseline;gap:13px;width:100%;padding:15px 16px;border:1px solid transparent;border-radius:14px;color:#d9d2e6;line-height:1.32;background:#ffffff08}
+#questions button:hover{background:#ffffff12}
+#questions button[aria-current]{background:#342945;border-color:var(--lilac);color:white}
+#questions button:focus-visible{outline-offset:0}
+#questions .num{font:500 14px/1.35 var(--mono);color:var(--lilac)}
+#questions button[aria-current] .num{color:var(--lime)}
+#questions .q-text{min-width:0;overflow-wrap:anywhere;font-weight:500;letter-spacing:-.02em}
+#questions small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:5px}
+#poll-list{min-width:0}
+#poll-stage:not(.many) #poll-list:not(:empty){margin-top:12px}
+#poll-nav .pager{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#poll-prev svg{transform:rotate(180deg)}
+#poll-choose{height:44px;display:flex;flex:1;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;border:1px solid #ffffff44;border-radius:30px}
+#poll-choose[aria-expanded=true] svg{transform:rotate(180deg)}
+#poll-index{font:500 14px var(--mono);color:var(--lime)}
+.poll-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.poll-actions{display:flex;align-items:center;gap:7px}
+.poll-actions .circle{width:41px;height:41px;border-color:#ffffff36}
+.polls .copy-poll{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c5abfc55;border-radius:28px;padding:0 15px;min-height:42px;font-size:14px;font-weight:500;line-height:1.2;color:#decfff;background:#c5abfc12}
+.poll-actions .icon{width:17px;height:17px}
+.poll-actions .copy-poll:hover,.poll-actions .copy-poll.ok{background:var(--lime);color:#110f17;border-color:transparent}
+.poll-tools .manual{flex-basis:100%;min-width:0}
+.poll-tools .manual input{margin-top:6px;font-size:16px;width:100%}
+.poll-tools .manual input::selection{background:var(--lilac)}
+.poll-card:not(.standalone) .poll-tools{order:-1;border-bottom:1px solid var(--line);padding-bottom:14px;justify-content:space-between}
+.poll-tools .open-poll{font-size:14px;color:#d4cbde;display:inline-flex;align-items:center;min-height:40px;gap:4px}
+.open-poll:hover,.vote-nav a:hover{color:var(--lime)}
+.poll-tools .open-poll svg{width:16px;height:16px}
+.poll-card .poll-head{min-height:0}
+.poll-card .poll-meta{gap:4px 12px}
+.poll-card .poll-meta>span+span{font-size:13px}
+.focus-poll{background:radial-gradient(ellipse at 42% 0,#362454,transparent 58%),#120f19;min-height:100vh}
+.focus-poll .polls{background:none;border:0;padding:0 0 35px}
+.focus-poll .wrap{width:min(92%,700px)}
+.vote-nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px;gap:8px}
+.vote-nav a{min-height:40px;display:inline-flex;gap:8px;align-items:center;color:#e4d7ff;font-size:15px;font-weight:500}
+.vote-nav .event-mark{color:var(--lime);font-weight:750;letter-spacing:-.03em}
+.event-mark .icon{width:22px;height:22px}
+.vote-nav a:last-child .icon{width:17px}
+.focus-poll .section-head,.focus-poll .poll-bar strong{display:none}
+.focus-poll .poll-card{box-shadow:0 20px 70px #07061055;border-color:#c5abfc4f}
+.focus-poll #poll-stage #poll-list{margin-top:0}
+.focus-poll .poll-tools{justify-content:space-between}
+.focus-poll .poll-bar{border:0;min-height:0;margin:0;padding:0;justify-content:center}
+.focus-poll .poll-bar:has(+ #poll-message:empty){display:none}
+.focus-poll #poll-message:not(:empty){text-align:center;padding:24px 6px;font-size:17px}
+.focus-poll .vote-actions{margin-top:0}
+.focus-poll .poll-card h3{font-size:clamp(23px,3vw,30px)}
+.focus-poll .pick-view{padding-block:11px}
+@media(min-width:851px){
+ #poll-stage.many{grid-template-columns:minmax(270px,.47fr) minmax(0,1fr);gap:22px}
+ #poll-nav .pager{display:none}
+ #poll-nav{position:sticky;top:18px}
+}
+@media(max-width:850px){
+ #questions{margin-top:8px;max-height:46vh}
+ #poll-nav:not(.expanded) #questions{display:none}
+ #questions button{font-size:15px;padding:12px 14px}
+}
+@media(max-width:620px){
+ .poll-tools .open-poll{width:41px;justify-content:center;border:1px solid #ffffff36;border-radius:50%}
+ .poll-tools .open-poll span{display:none}
+ .poll-card:not(.standalone) .poll-tools{gap:5px;padding-bottom:12px}
+ .polls .copy-poll{font-size:13px;padding:0 11px;gap:6px}
+ .focus-poll .wrap{width:calc(100% - 24px)}
+ .vote-nav{padding-block:9px}
+ .vote-nav a{font-size:14px;gap:5px}
+ .focus-poll .poll-card{padding:16px;gap:12px}
+ .focus-poll .poll-editor{gap:7px}
+ .focus-poll .pick-view{padding:10px 12px;min-height:44px}
+ .focus-poll .sign{margin-top:4px}
+ .focus-poll .sign input{padding:10px 12px;font-size:16px}
+ .focus-poll .poll-editor .hint{font-size:13px;margin:0}
+ .focus-poll .vote-actions{justify-content:space-between}
+ .focus-poll .vote-actions .btn{flex-grow:1}
+}
+@media(max-width:380px){
+ .poll-card:not(.standalone) .poll-tools .open-poll{display:none}
+ .vote-nav .event-mark{font-size:13px}
+ .vote-nav .event-mark .icon{width:18px}
+ .polls .poll-card .poll-meta{gap:4px 8px;font-size:12px}
+ .poll-card .poll-meta>span+span{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -517,7 +602,17 @@ html:has(dialog[open]){overflow:hidden}
   </form>
   <div class="poll-bar"><strong id="poll-count"></strong><button class="link" id="refresh-polls" type="button"><svg aria-hidden="true" class="icon"><use href="#refresh"/></svg>Обновить</button></div>
   <div id="poll-message" class="hint" role="status">Загружаем опросы…</div>
-  <div id="poll-list" aria-label="Опросы команды"></div>
+  <div id="poll-stage">
+   <nav id="poll-nav" aria-label="Выбрать опрос" hidden>
+    <div class="pager">
+     <button class="circle" id="poll-prev" type="button" aria-label="Предыдущий опрос"><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+     <button id="poll-choose" type="button" aria-expanded="false" aria-controls="questions">Все опросы <span id="poll-index"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+     <button class="circle" id="poll-next" type="button" aria-label="Следующий опрос"><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+    </div>
+    <div id="questions"></div>
+   </nav>
+   <div id="poll-list" aria-label="Выбранный опрос"></div>
+  </div>
  </div>
 </section>
 
@@ -660,7 +755,8 @@ html:has(dialog[open]){overflow:hidden}
     const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))select(current+(dx<0?1:-1));touch=null;
   },{passive:true});
-  if(/^#(vote|poll|compare|catalog|loft-|bar|shortlist|finalists)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+  if(/^#(vote|poll)$/.test(location.hash))location.replace("#polls");
+  else if(/^#(compare|catalog|loft-|bar|shortlist|finalists)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
 })();
 
 (() => {
@@ -891,10 +987,12 @@ html:has(dialog[open]){overflow:hidden}
    })
  }
  const composer=get("composer"),start=get("start-poll"),editorStatus=get("editor-status"),options=get("options");
+ const focusPoll=document.body.classList.contains("focus-poll");
  const wall=get("poll-list"),msg=get("poll-message"),refresh=get("refresh-polls"),counter=get("poll-count");
  const views=new Map(),drafts=new Map(),sending=new Set(),cards=new Map(),messages=new Map();
  let polls=[],loaded=false,reading=false,revision=0,creating=false,visible=false,firstDeep=true;
  const setStatus=(el,text="",bad=false)=>{el.textContent=text;el.dataset.error=String(bad)};
+ if(!focusPoll){
  function updateMode(){
    get("mode-help").textContent=composer.elements.mode.value==="named"?
      "Каждый участник укажет имя или ник. Все, у кого есть ссылка, увидят подписи рядом с ответами.":
@@ -977,12 +1075,13 @@ html:has(dialog[open]){overflow:hidden}
      save("pending",null);save("draft",null);fillComposer(null);setStatus(editorStatus);
      setLock(false);composer.hidden=true;start.hidden=false;start.setAttribute("aria-expanded","false");
      messages.set(id,["Опрос опубликован. Можно поделиться ссылкой."]);
-     polls=[poll,...polls.filter(p=>p.id!==id)];paint();
+     polls=[poll,...polls.filter(p=>p.id!==id)];selectPoll(id);
      cards.get(id).scrollIntoView({block:"start"});
      if(!loaded)loadPolls()
    }catch(e){setStatus(editorStatus,e.message.replace("второй голос не добавится","опрос не продублируется"),true)}
    finally{setLock(false)}
  };
+ }
  function personCount(n){return n+" "+(n%10===1&&n%100!==11?"участник":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"участника":"участников")}
  function showFeedback(id,text,bad=false){
    messages.set(id,[text,bad]);const el=cards.get(id)?.querySelector(".poll-alert");if(el)setStatus(el,text,bad)
@@ -991,13 +1090,47 @@ html:has(dialog[open]){overflow:hidden}
    views.set(id,view);messages.delete(id);
    const p=polls.find(x=>x.id===id);if(p)redraw(p)
  }
- async function share(p){
-   const url=new URL("./?event=2412#poll-"+p.id,location.href).href;
-   if(navigator.share){
-     try{await navigator.share({title:"Опрос ЦСИИ",text:p.question,url});return}catch(e){if(e.name==="AbortError")return}
+ function pollTools(p){
+   // Share only the public id. Never include a ballot token, a name, or the event URL.
+   const target=new URL("poll.html",location.href);
+   target.searchParams.set("id",p.id);
+   const url=target.href,tools=node("div","poll-tools"),actions=node("div","poll-actions");
+   const manual=node("div","manual hint"),input=node("input"),label=node("span","","Скопировать ссылку");
+   input.type="text";input.readOnly=true;input.value=url;input.setAttribute("aria-label","Прямая ссылка на опрос");
+   input.onclick=()=>input.select();
+   manual.hidden=true;manual.append("Выдели адрес и выбери «Скопировать».",input);
+   function selectLink(){
+     manual.hidden=false;input.focus({preventScroll:true});input.select();input.setSelectionRange(0,url.length)
    }
-   try{await navigator.clipboard.writeText(url);showFeedback(p.id,"Ссылка на опрос скопирована.")}
-   catch{window.prompt("Ссылка на опрос",url)}
+   let timer;
+   const copy=button("","copy-poll",async()=>{
+     clearTimeout(timer);
+     let ok=false;
+     try{await navigator.clipboard.writeText(url);ok=true}catch{
+       selectLink();
+       try{ok=document.execCommand("copy")}catch{}
+     }
+     if(!ok){selectLink();input.scrollIntoView({block:"nearest"});return}
+     if(!manual.hidden){manual.hidden=true;copy.focus({preventScroll:true})}
+     copy.classList.add("ok");label.textContent="Ссылка скопирована";
+     timer=setTimeout(()=>{copy.classList.remove("ok");label.textContent="Скопировать ссылку"},3200)
+   });
+   copy.setAttribute("aria-live","polite");copy.append(icon("copy"),label);actions.append(copy);
+   if(typeof navigator.share==="function"){
+     const send=round("Поделиться опросом","share",async()=>{
+       // Some share targets drop the URL field if text is also supplied.
+       try{await navigator.share({text:url})}catch(e){if(e.name!=="AbortError")selectLink()}
+     });
+     actions.append(send)
+   }
+   tools.append(actions);
+   if(!focusPoll){
+     const link=node("a","open-poll");
+     link.href=url;link.target="_blank";link.rel="noopener";link.setAttribute("aria-label","Открыть опрос отдельно");
+     link.title="Открыть опрос отдельно";link.append(node("span","","Открыть отдельно"),icon("go"));tools.append(link)
+   }
+   tools.append(manual);
+   return tools
  }
  function redraw(p){
    const card=cards.get(p.id);if(!card)return;
@@ -1007,7 +1140,7 @@ html:has(dialog[open]){overflow:hidden}
    const head=node("div","poll-head"),meta=node("div","poll-meta");
    const kind=node("span","poll-mode",p.named?"С подписью":"Анонимно");kind.prepend(icon(p.named?"people":"lock"));
    meta.append(kind,node("span","",p.multi?"Несколько вариантов":"Один вариант"));
-   head.append(meta,round("Поделиться опросом","share",()=>share(p)));
+   head.append(meta);
    const top=node("div"),title=node("h3","",p.question);title.id="q-"+id;
    top.append(title);if(p.author)top.append(node("p","poll-by","Автор — "+p.author));
    const control=node("div","vote-actions"),content=node("div",state==="edit"?"poll-editor":"results");
@@ -1064,7 +1197,8 @@ html:has(dialog[open]){overflow:hidden}
    const alert=node("div","poll-alert");alert.setAttribute("role","status");
    if(messages.has(id))setStatus(alert,...messages.get(id));
    card.replaceChildren(head,top,content);if(control.childElementCount)card.append(control);
-   card.append(alert,bottom);card.setAttribute("aria-labelledby",title.id);
+   card.classList.toggle("standalone",focusPoll);
+   card.append(alert,bottom,pollTools(p));card.setAttribute("aria-labelledby",title.id);
    lockCard(id,sending.has(id))
  }
  function lockCard(id,busy){
@@ -1091,42 +1225,111 @@ html:has(dialog[open]){overflow:hidden}
        views.set(id,action==="withdraw"?"edit":"results");
        messages.set(id,[{vote:"Ответ учтен.",withdraw:"Голос снят.",close:"Опрос завершен.",open:"Опрос снова открыт."}[action]])
      }
+     if(id!==selected)cards.delete(id);
      paint(id);
    }catch(e){
      showFeedback(id,e.message,true);
      if(["missing","closed"].includes(e.reason))setTimeout(()=>loadPolls(),50)
    }finally{sending.delete(id);lockCard(id,false)}
  }
+ const stage=get("poll-stage"),picker=get("poll-nav"),choices=get("questions"),choose=get("poll-choose");
+ const legacyId=()=>location.hash.match(/^#poll-([a-f0-9]{32})$/)?.[1]||"";
+ let selected=focusPoll?new URLSearchParams(location.search).get("id")||"":legacyId();
+ let pickerSignature="";
+ function expandPicker(open){
+   picker.classList.toggle("expanded",open);
+   choose.setAttribute("aria-expanded",String(open));
+   if(open)revealQuestion()
+ }
+ function revealQuestion(){
+   const current=choices.querySelector("[aria-current]");
+   if(!current||!choices.offsetHeight)return;
+   const box=choices.getBoundingClientRect(),item=current.getBoundingClientRect();
+   if(item.bottom>box.bottom||item.top<box.top)choices.scrollTop+=item.top-box.top-(box.height-item.height)/2
+ }
+ function selectPoll(id){
+   if(focusPoll||!polls.some(p=>p.id===id))return;
+   selected=id;expandPicker(false);
+   if(location.hash!=="#poll-"+id)history.replaceState(null,"","#poll-"+id);
+   paint();
+   if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:"start",behavior:"instant"})
+ }
+ function stepPoll(delta){
+   const i=polls.findIndex(p=>p.id===selected);
+   if(polls.length)selectPoll(polls[(Math.max(i,0)+delta+polls.length)%polls.length].id)
+ }
+ get("poll-prev").onclick=()=>stepPoll(-1);
+ get("poll-next").onclick=()=>stepPoll(1);
+ choose.onclick=()=>expandPicker(!picker.classList.contains("expanded"));
+ picker.onkeydown=e=>{if(e.key==="Escape"){expandPicker(false);choose.focus()}};
+ function updatePicker(){
+   const many=!focusPoll&&polls.length>1;
+   picker.hidden=!many;stage.classList.toggle("many",many);
+   if(!many){expandPicker(false);return}
+   const contents=JSON.stringify(polls.map(p=>[p.id,p.question,p.closed]));
+   const changed=contents!==pickerSignature;
+   if(changed){
+     pickerSignature=contents;
+     choices.replaceChildren(...polls.map((p,i)=>{
+       const item=button("","",()=>{
+         selectPoll(p.id);
+         if(choose.offsetWidth)choose.focus({preventScroll:true})
+       });
+       item.dataset.id=p.id;
+       const name=node("span","q-text",p.question);
+       if(p.closed)name.append(node("small","","Завершен"));
+       item.append(node("span","num",String(i+1).padStart(2,"0")),name);return item
+     }))
+   }
+   const index=polls.findIndex(p=>p.id===selected);
+   get("poll-index").textContent=(index+1)+" / "+polls.length;
+   if(changed||choices.querySelector("[aria-current]")?.dataset.id!==selected){
+     for(const item of choices.children){
+       if(item.dataset.id===selected)item.setAttribute("aria-current","true");
+       else item.removeAttribute("aria-current")
+     }
+     revealQuestion()
+   }
+ }
  function jump(){
-   const match=location.hash.match(/^#poll-([a-f0-9]{32})$/);if(!match)return;
-   const card=cards.get(match[1]);
-   if(card)card.scrollIntoView({block:"start"});
-   else{get("polls").scrollIntoView({block:"start"});if(loaded)setStatus(msg,"Этот опрос уже удален.")}
+   if(focusPoll||!legacyId())return;
+   (cards.get(legacyId())||get("polls")).scrollIntoView({block:"start"})
  }
  function paint(forceId){
    const ids=new Set(polls.map(p=>p.id));
    for(const [id,card] of cards)if(!ids.has(id)){card.remove();cards.delete(id)}
-   let previous=null;
-   for(const p of polls){
-     let card=cards.get(p.id);
-     if(!card){card=node("article","poll-card");card.id="poll-"+p.id;cards.set(p.id,card)}
-     if((previous?previous.nextElementSibling:wall.firstElementChild)!==card)wall.insertBefore(card,previous?previous.nextElementSibling:wall.firstElementChild);
-     const signature=JSON.stringify(p);
-     if(p.id===forceId||(!sending.has(p.id)&&card.drawn!==signature)){
-        if(card.contains(document.activeElement) && !p.closed && !forceId && card.querySelector(".poll-editor")){
-           card.querySelector(".poll-bottom>span").textContent=personCount(p.total)
-        }else{redraw(p);card.drawn=signature}
-     }
-     previous=card
-   }
+   const missing=!focusPoll&&legacyId()&&!ids.has(legacyId());
+   if(!focusPoll&&!ids.has(selected)&&!missing)selected=(polls.find(p=>!p.closed)||polls[0])?.id||"";
+   const p=missing?null:polls.find(x=>x.id===selected);
    const open=polls.filter(p=>!p.closed).length;
    counter.textContent=polls.length?"Открыто "+open+" из "+polls.length:"Пока нет опросов";
-   setStatus(msg,polls.length?"":"С чего начнем? Можно выбрать игру, музыку или меню на вечер.");
+   if(!p){
+     wall.replaceChildren();picker.hidden=true;stage.classList.remove("many");
+     if(focusPoll||missing){
+       setStatus(msg,"Опрос не найден. Проверь ссылку или выбери другой опрос.");
+       if(!focusPoll){
+         const all=button("Все опросы","link",()=>{history.replaceState(null,"","#polls");selected="";paint()});
+         msg.append(" ",all)
+       }
+     }else setStatus(msg,"С чего начнем? Можно выбрать игру, музыку или меню на вечер.");
+     return
+   }
+   updatePicker();setStatus(msg);
+   if(focusPoll)document.title=p.question+" • Опрос ЦСИИ";
+   let card=cards.get(p.id);
+   if(!card){card=node("article","poll-card");card.id="poll-"+p.id;cards.set(p.id,card)}
+   if(wall.firstElementChild!==card)wall.replaceChildren(card);
+   const signature=JSON.stringify(p);
+   if(p.id===forceId||(!sending.has(p.id)&&card.drawn!==signature)){
+     if(card.contains(document.activeElement)&&!p.closed&&!forceId&&card.querySelector(".poll-editor")){
+       card.querySelector(".poll-bottom>span").textContent=personCount(p.total)
+     }else{redraw(p);card.drawn=signature}
+   }
  }
  async function loadPolls(){
    if(reading||creating||sending.size)return;
    const prev=revision;reading=true;refresh.disabled=true;
-   if(!loaded)setStatus(msg,"Загружаем опросы…");
+   if(!loaded)setStatus(msg,focusPoll?"Открываем опрос…":"Загружаем опросы…");
    try{
      const data=await api();if(prev!==revision)return;
      loaded=true;polls=data.polls;paint();
@@ -1136,7 +1339,13 @@ html:has(dialog[open]){overflow:hidden}
  }
  refresh.onclick=loadPolls;
  window.addEventListener("storage",e=>{if(e.key?.startsWith(prefix+"mine:")){const id=e.key.slice((prefix+"mine:").length);views.delete(id);drafts.delete(id);const p=polls.find(x=>x.id===id);if(p)redraw(p);loadPolls()}});
- window.addEventListener("hashchange",()=>{if(location.hash==="#polls"||location.hash.startsWith("#poll-")){jump();loadPolls()}});
+ window.addEventListener("hashchange",()=>{
+   if(!focusPoll&&(location.hash==="#polls"||legacyId())){
+     if(legacyId())selected=legacyId();
+     if(loaded)paint();
+     jump();loadPolls()
+   }
+ });
  window.addEventListener("online",loadPolls);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&visible)loadPolls()});
  if("IntersectionObserver" in window){
