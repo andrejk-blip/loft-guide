@@ -957,7 +957,7 @@ html:has(dialog[open]){overflow:hidden}
      const ctrl=new AbortController();active.add(ctrl);
      const opts={method:payload?"POST":"GET",signal:ctrl.signal,credentials:"omit",cache:"no-store",referrerPolicy:"strict-origin"};
      if(payload){opts.body=JSON.stringify(payload);opts.headers={"Content-Type":endpoints[i].startsWith("/")?"application/json":"text/plain;charset=UTF-8"}}
-     const timer=setTimeout(()=>ctrl.abort(),payload?9000:10500);
+     const timer=setTimeout(()=>ctrl.abort(),payload?9000:22000);
      try{
        const r=await fetch(endpoints[i],opts),data=await r.json();
        if(!r.ok||data.error){
@@ -1329,13 +1329,14 @@ html:has(dialog[open]){overflow:hidden}
  async function loadPolls(){
    if(reading||creating||sending.size)return;
    const prev=revision;reading=true;refresh.disabled=true;
+   const slow=setTimeout(()=>{if(!loaded&&prev===revision)setStatus(msg,"Связь медленная. Ждем ответа сервера…")},6000);
    if(!loaded)setStatus(msg,focusPoll?"Открываем опрос…":"Загружаем опросы…");
    try{
      const data=await api();if(prev!==revision)return;
      loaded=true;polls=data.polls;paint();
      if(firstDeep){firstDeep=false;jump()}
    }catch(e){if(prev===revision)setStatus(msg,e.message,true)}
-   finally{refresh.disabled=false;reading=false}
+   finally{clearTimeout(slow);refresh.disabled=false;reading=false}
  }
  refresh.onclick=loadPolls;
  window.addEventListener("storage",e=>{if(e.key?.startsWith(prefix+"mine:")){const id=e.key.slice((prefix+"mine:").length);views.delete(id);drafts.delete(id);const p=polls.find(x=>x.id===id);if(p)redraw(p);loadPolls()}});
